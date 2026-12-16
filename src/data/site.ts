@@ -1,0 +1,25 @@
+export const site = {
+  name: "Hassan Olaitan",
+  positioning: ["Engineer", "Researcher", "Builder", "Entrepreneur"],
+  /** Internal guiding line. Not a slogan to repeat on every page. */
+  philosophy: "Think beyond. Build what matters. Lead with purpose.",
+  description:
+    "Engineer, researcher, builder and entrepreneur working on AI systems, software and computational science.",
+  themeColor: "#ffffff",
+  /** TODO: set the production URL before launch (used for metadata, sitemap, Open Graph). */
+  url: "https://example.com",
+  contact: {
+    email: "[TODO: add email]",
+    linkedin: "[TODO: add LinkedIn URL]",
+    github: "[TODO: add GitHub URL]",
+  },
+  dimensions: ["Science", "Engineering", "Entrepreneurship", "Leadership", "Legacy"],
+  nav: [
+    { href: "/work", label: "Work" },
+    { href: "/research", label: "Research" },
+    { href: "/ventures", label: "Ventures" },
+    { href: "/thinking", label: "Thinking" },
+    { href: "/about", label: "About" },
+    { href: "/contact", label: "Contact" },
+  ],
+} as const;
