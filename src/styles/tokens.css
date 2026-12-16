@@ -1,0 +1,107 @@
+/*
+ * Design tokens: the single source of truth for the visual system.
+ * Components use these through Tailwind utilities (bg-navy, text-h2, ...) or var(--token).
+ * Tailwind's default palette, type scale, radii and shadows are reset, so an
+ * off-system value cannot be used by accident.
+ */
+
+@theme {
+  /* ---- Colour: brand palette ---- */
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-navy: #142b4a;
+  --color-slate: #64748b;
+  --color-teal: #168c83;
+  --color-amber: #c69a50;
+
+  /* ---- Colour: derived roles (see DESIGN_SYSTEM.md, "Contrast decisions") ---- */
+  --color-slate-strong: #475569; /* small text on tinted surfaces; 7.6:1 on white */
+  --color-teal-text: #0f766e; /* teal used as small text or links on white; 5.5:1 */
+  --color-on-navy-muted: #cbd5e1; /* secondary text on navy; 9.6:1 */
+  --color-surface: #f6f8fa; /* faint tint for quiet section backgrounds */
+  --color-line: color-mix(in srgb, var(--color-slate) 30%, var(--color-white));
+  --color-line-on-navy: color-mix(in srgb, var(--color-white) 24%, var(--color-navy));
+
+  /* ---- Type families (variables are set by next/font in layout.tsx) ---- */
+  --font-*: initial;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, "Times New Roman", serif;
+  --font-serif-italic: var(--font-newsreader-italic), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* ---- Type scale (rem; base 16px). Fluid only for the three largest. ---- */
+  --text-*: initial;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.4;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.6;
+  --text-reading: 1.1875rem;
+  --text-reading--line-height: 1.7;
+  --text-lead: 1.375rem;
+  --text-lead--line-height: 1.5;
+  --text-h4: 1.25rem;
+  --text-h4--line-height: 1.35;
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 1.3;
+  --text-h2: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+  --text-h2--line-height: 1.2;
+  --text-h1: clamp(2.25rem, 1.6rem + 2.8vw, 3.75rem);
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.015em;
+  --text-display: clamp(2.75rem, 1.8rem + 4.8vw, 5.5rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.02em;
+
+  /* ---- Layout measures (max-w-page, max-w-measure, max-w-narrow) ---- */
+  --container-page: 72rem;
+  --container-narrow: 48rem;
+  --container-measure: 68ch; /* reading measure, within the 60-75 character target */
+
+  /* ---- Radii ---- */
+  --radius-*: initial;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-pill: 9999px;
+
+  /* ---- Shadows: one quiet elevation, used rarely ---- */
+  --shadow-*: initial;
+  --shadow-raised: 0 1px 2px color-mix(in srgb, var(--color-navy) 12%, transparent);
+
+  /* ---- Motion easing ---- */
+  --ease-*: initial;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root {
+  color-scheme: light;
+
+  /* Spacing roles (the numeric scale is Tailwind's 4px base) */
+  --gutter: 1.25rem;
+  --section-space: 4.5rem;
+
+  /* Motion durations */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 400ms;
+
+  /* Focus */
+  --focus-ring: var(--color-teal);
+  --focus-ring-on-navy: var(--color-amber);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 3px;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --gutter: 2rem;
+    --section-space: 6rem;
+  }
+}
+
+@media (min-width: 80rem) {
+  :root {
+    --gutter: 3rem;
+    --section-space: 8rem;
+  }
+}
