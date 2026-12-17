@@ -68,7 +68,7 @@ Reading measure: `max-w-measure` is 68ch (target 60 to 75). Use the `Prose` comp
 
 ## Spacing, layout, shape, motion
 
-- Spacing: Tailwind's 4px scale, plus role tokens `--gutter` (20, 32, 48px by breakpoint) and `--section-space` (72, 96, 128px).
+- Spacing: Tailwind's 4px scale, plus role tokens `--gutter` (20, 32, 48px by breakpoint) and `--section-space` (56, 80, 104px).
 - Widths: `max-w-page` 72rem, `max-w-narrow` 48rem, `max-w-measure` 68ch.
 - Radii: `sm` 2px, `md` 4px, `pill`. Restrained on purpose; no large rounded cards.
 - Shadow: one quiet `raised` elevation, used rarely.
@@ -86,6 +86,21 @@ Reading measure: `max-w-measure` is 68ch (target 60 to 75). Use the `Prose` comp
 | `StatusBadge` | Visible status label. Text carries meaning; tone and fill are secondary cues |
 | `StatusKey` | Plain-language explanation of every status |
 | `SkipLink` | First focusable element, jumps to `#main` |
+
+## Layout components (Phase 2)
+
+| Component | Purpose |
+| --- | --- |
+| `Header` | Name left, primary navigation right; links wrap under the name on small screens |
+| `NavLinks` | Client component that marks the current page (`aria-current`, teal underline) |
+| `Footer` | Name, footer navigation, email and any real profile links |
+| `PageTransition` / `template.tsx` | Fade-in on client navigation only; off for reduced motion |
+| `SectionSplit` | Heading in the left four columns, content in the right eight; stacked below `lg` |
+| `ArrowLink` | Text link with a small arrow that nudges on hover |
+| `ProjectCard` | Top navy rule, status badge, category, title, summary, technologies as plain text |
+| `AudiencePathways` | Four audience routes under hairlines |
+
+Homepage rhythm: white sections separated by hairlines (`Section rule`), one tinted `surface` section (Areas of exploration), one navy section (Where this is going). Amber appears once on the page, as a short rule in the navy section.
 
 ## Status labels
 

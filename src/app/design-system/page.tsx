@@ -29,11 +29,31 @@ const TYPE_SCALE = [
   { name: "h2", cls: "font-serif text-h2", sample: "Lead with purpose" },
   { name: "h3", cls: "font-serif text-h3", sample: "Selected work" },
   { name: "h4", cls: "font-serif text-h4", sample: "Areas of exploration" },
-  { name: "lead", cls: "font-serif text-lead", sample: "A lead paragraph introduces a page in a larger serif." },
-  { name: "reading", cls: "font-serif text-reading", sample: "Long-form text is set in Newsreader at a comfortable measure." },
-  { name: "body", cls: "font-sans text-body", sample: "Interface text and metadata are set in Inter." },
-  { name: "small", cls: "font-sans text-small", sample: "Small text for supporting detail and metadata." },
-  { name: "caption", cls: "font-sans text-caption", sample: "Caption text for status labels and figure notes." },
+  {
+    name: "lead",
+    cls: "font-serif text-lead",
+    sample: "A lead paragraph introduces a page in a larger serif.",
+  },
+  {
+    name: "reading",
+    cls: "font-serif text-reading",
+    sample: "Long-form text is set in Newsreader at a comfortable measure.",
+  },
+  {
+    name: "body",
+    cls: "font-sans text-body",
+    sample: "Interface text and metadata are set in Inter.",
+  },
+  {
+    name: "small",
+    cls: "font-sans text-small",
+    sample: "Small text for supporting detail and metadata.",
+  },
+  {
+    name: "caption",
+    cls: "font-sans text-caption",
+    sample: "Caption text for status labels and figure notes.",
+  },
 ] as const;
 
 export default function DesignSystemPage() {
@@ -42,7 +62,8 @@ export default function DesignSystemPage() {
       <Section labelledBy="ds-title">
         <h1 id="ds-title">Design system reference</h1>
         <p className="mt-4 max-w-measure font-serif text-lead text-slate-strong">
-          Phase 1 review page. It renders the tokens and primitives that every later page uses.
+          Phase 1 review page. It renders the tokens and primitives that every later page
+          uses.
         </p>
       </Section>
 
@@ -51,7 +72,10 @@ export default function DesignSystemPage() {
         <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {SWATCHES.map((s) => (
             <li key={s.name}>
-              <div className={`h-20 rounded-md border border-line ${s.cls}`} aria-hidden="true" />
+              <div
+                className={`h-20 rounded-md border border-line ${s.cls}`}
+                aria-hidden="true"
+              />
               <p className="mt-3 text-body font-medium">--color-{s.name}</p>
               <p className="text-small text-slate-strong">{s.role}</p>
             </li>
@@ -74,14 +98,15 @@ export default function DesignSystemPage() {
       <Section tone="surface" labelledBy="ds-status">
         <h2 id="ds-status">Status labels</h2>
         <p className="mt-4 max-w-measure text-slate-strong">
-          Short on cards, explained on detail pages. The label text always carries the meaning.
+          Short on cards, explained on detail pages. The label text always carries the
+          meaning.
         </p>
         <div className="mt-8">
           <StatusKey />
         </div>
         <p className="mt-8 max-w-measure text-small text-slate-strong">
-          &ldquo;{STATUS.unconfirmed.label}&rdquo; is a placeholder state for data Hassan has not
-          confirmed. It must not remain on any entry at launch.
+          &ldquo;{STATUS.unconfirmed.label}&rdquo; is a placeholder state for data Hassan
+          has not confirmed. It must not remain on any entry at launch.
         </p>
       </Section>
 
@@ -103,8 +128,8 @@ export default function DesignSystemPage() {
           Navy section
         </h2>
         <p className="mt-4 max-w-measure text-on-navy-muted">
-          Select sections use navy. Text is white or on-navy-muted; amber is reserved for a rare
-          rule or highlight.
+          Select sections use navy. Text is white or on-navy-muted; amber is reserved for
+          a rare rule or highlight.
         </p>
         <div className="mt-6 h-px w-16 bg-amber" aria-hidden="true" />
         <div className="mt-8">
@@ -117,8 +142,8 @@ export default function DesignSystemPage() {
       <Section labelledBy="ds-cards">
         <h2 id="ds-cards">Project card preview</h2>
         <p className="mt-4 max-w-measure text-slate-strong">
-          Seeded from the typed data in <code>src/data/projects.ts</code>. The real card component
-          arrives in Phase 3.
+          Seeded from the typed data in <code>src/data/projects.ts</code>. The real card
+          component arrives in Phase 3.
         </p>
         <ul className="mt-8 grid gap-6 md:grid-cols-2">
           {projects.map((p) => (
@@ -136,13 +161,13 @@ export default function DesignSystemPage() {
         <h2 id="ds-prose">Long-form reading</h2>
         <Prose className="mt-8">
           <p>
-            Reading text uses Newsreader at a measure of about 68 characters, with generous leading.
-            This is the setting for the Thinking pages and case studies.
+            Reading text uses Newsreader at a measure of about 68 characters, with
+            generous leading. This is the setting for the Thinking pages and case studies.
           </p>
           <h3>A subheading</h3>
           <p>
-            Links look like <a href="#ds-prose">this</a>. Lists and quotations follow the same
-            rhythm.
+            Links look like <a href="#ds-prose">this</a>. Lists and quotations follow the
+            same rhythm.
           </p>
           <blockquote>
             <p>A quotation uses italics and a single amber rule.</p>

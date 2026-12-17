@@ -18,7 +18,7 @@ npm run start      # serve the build
 
 ```
 src/app/          routes, layout, fonts (self-hosted, next/font/local)
-src/components/   ui/ primitives (more folders arrive in later phases)
+src/components/   ui/ primitives, layout/ header, footer, transition, sections/ home sections, projects/ cards
 src/data/         typed content: projects, research, ventures, experience, thinking, site
 src/lib/          cn helper, status definitions
 src/styles/       tokens.css (design tokens), base.css (base and reading styles)
@@ -36,4 +36,4 @@ Add an object to the relevant file in `src/data/`. Every entry needs a `status` 
 
 ## Current state
 
-Phase 1 (foundation and design system) complete, pending review. `/` is a placeholder; `/design-system` is a temporary reference page.
+Phase 2 (global layout, navigation, home page) complete, pending review. `/about`, `/work`, `/research`, `/ventures`, `/thinking` and `/contact` are placeholders built in Phases 3 to 5. `/design-system` is a temporary reference page.

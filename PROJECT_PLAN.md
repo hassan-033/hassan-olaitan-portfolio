@@ -22,7 +22,7 @@ Recruiters and engineering managers (experience and technical work), founders an
 
 Runtime: `next`, `react`, `react-dom`.
 Dev: `typescript` (strict), `@types/node`, `@types/react`, `@types/react-dom`, `tailwindcss` and `@tailwindcss/postcss` (tokens and utilities), `eslint` and `eslint-config-next` (lint), `prettier` (formatting).
-Not yet installed, planned for Phase 2: `motion` (page transitions and scroll reveals only, behind `prefers-reduced-motion`) and `lucide-react` (icons). I removed both after Phase 1 because nothing imports them yet.
+Added in Phase 2: `motion` (page transitions only so far, loaded with `LazyMotion`, off when `prefers-reduced-motion` is set) and `lucide-react` (arrow icons).
 Fonts are vendored files, not a dependency (see D3).
 
 ## Decisions
@@ -39,11 +39,18 @@ Fonts are vendored files, not a dependency (see D3).
 
 ## Phases
 
-1. Foundation and design system. **Done, awaiting your review.**
-2. Global layout, navigation, home page.
+1. Foundation and design system. **Done, approved.**
+2. Global layout, navigation, home page. **Done, awaiting your review.**
 3. About, work, experience.
 4. Research, ventures, thinking.
 5. Contact, responsive refinement, accessibility, SEO, performance, deployment.
+
+- **D10 Navigation without a menu button.** Six short links wrap under the name on small screens. No hamburger, no JavaScript needed to navigate. A small client component only marks the current page with `aria-current`.
+- **D11 Stub pages.** `/about`, `/work`, `/research`, `/ventures`, `/thinking`, `/contact` exist as noindex placeholders so no link is broken. Each says which phase builds it. `ProjectCard` has an optional `href` that stays unset until the detail routes exist in Phase 3.
+- **D12 Page transition.** `app/template.tsx` fades content in on client-side navigation only. The first render, including server HTML, is never hidden, so nothing depends on animation or JavaScript to be readable. No scroll-reveal yet; I kept Phase 2 restrained.
+- **D13 Section spacing reduced.** `--section-space` is now 56, 80 and 104px (was 72, 96, 128) after the first layout pass looked too airy between consecutive sections.
+- **D14 Home copy is my draft.** Written from the CV and brief. "How I work" paragraph 2 comes from the SysServe CV bullet on SQL doing the arithmetic. Paragraph 1, the vision statement and the four area descriptions are general statements I wrote; please edit them into your own voice. The "Legacy" line is a TODO because nothing supplied covers it.
+- **D15 Audience pathways.** Four links under the hero: recruiters to Work, founders and clients to Ventures, researchers to Research, partners to Contact.
 
 ## Phase 1 verification
 
@@ -76,3 +83,12 @@ Seeded from Hassan's CV (HASSAN_ADETOLA_OLAITAN.pdf), plus the original brief fo
 - [ ] FleetIQ: technologies used in the prototype, screenshots
 - [ ] Thinking: one to three pieces, or confirm the empty state
 - [ ] Headshot, screenshots, production domain, GitHub repo name
+
+## Phase 2 verification
+
+- `npm run lint`, `npm run typecheck`, `npm run build`: pass.
+- All eight pages return 200 from the production server. Every internal link found on every page resolves (0 broken).
+- Home page: one `h1`, `h2` per section, `h3` for entries, every `aria-labelledby` resolves, one `header`, one `main`, one `footer`, three labelled `nav` regions. Server HTML contains no hidden (`opacity: 0`) content.
+- Home page client JavaScript: about 209 KB gzip across 11 files, most of it the Next.js and React runtime. I will audit it in Phase 5 with Lighthouse.
+- Visible placeholders on the home page: Ramlad dates and the Legacy line.
+- Not done: visual check, responsive check and keyboard test in a real browser (none available to me); Lighthouse.
