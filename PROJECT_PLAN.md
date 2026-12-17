@@ -53,14 +53,26 @@ Fonts are vendored files, not a dependency (see D3).
 - Generated CSS contains the token utilities, `font-display: swap`, no dark-mode rules.
 - Not done: visual check, responsive check and keyboard test in a real browser (none available to me). Lighthouse is not yet run; it is reported in Phase 5.
 
-## Open questions (needed from Hassan)
+## Content source
 
-- [ ] Education: institution, programme, dates, final-year focus
-- [ ] Contact: email, LinkedIn, GitHub
-- [ ] SysServe: role title and dates
-- [ ] Learning Hub Africa: live, in development or planned, per item
-- [ ] Ramlad Global Technologies: role, dates, live or not, link
-- [ ] Research: exploration or ongoing study for each of the three items, and any results or links
-- [ ] Thinking: one to three pieces, or confirm the empty state
+Seeded from Hassan's CV (HASSAN_ADETOLA_OLAITAN.pdf), plus the original brief for FleetIQ. Where the CV says "contributed", the site says so. Statuses chosen from the CV's wording:
+
+- Fleet Intelligence Bridge (SysServe): Tested locally. The CV states it was not deployed for regular use and that some experimental components were not adopted; both are on the page.
+- Learning Hub Africa: In development. The CV says working modules exist but the platform is still being developed. Each module is also marked In development until you tell me which are live.
+- Ramlad Global Technologies: Completed. The CV says the site was designed, developed and launched. Needs a live link and dates.
+- Research items: Research (exploration). The CV lists no published or completed results. If the CNN/LRP or PINN work finished with results, tell me and I will update the status.
+- FleetIQ: Prototype on synthetic data, from the brief. It is not in the CV, so it needs a technology list and screenshots from you.
+- The CV phone number is not used on the site. The CV email is used as the contact address; say if you would rather use a contact form or a different address, since a public email attracts spam.
+- The site uses "Hassan Olaitan" (per the brief); the CV uses "Hassan Adetola Olaitan". Tell me if you want the full name on About.
+- "Status to confirm" is no longer used by any entry. It stays available for future placeholders.
+
+## Open questions (still needed from Hassan)
+
+- [ ] LinkedIn URL, GitHub URL, portfolio link (the CV shows the words but the links did not come through)
+- [ ] Learning Hub Africa: which modules are live for real users; technologies used
+- [ ] Ramlad Global Technologies: dates, live link, technologies
+- [ ] Computational space physics: description of the final-year research direction
+- [ ] CNN/LRP and PINN: any results, write-ups or notebook links; confirm exploration vs ongoing study
 - [ ] FleetIQ: technologies used in the prototype, screenshots
-- [ ] Headshot and any screenshots; production domain; GitHub repo name
+- [ ] Thinking: one to three pieces, or confirm the empty state
+- [ ] Headshot, screenshots, production domain, GitHub repo name

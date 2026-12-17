@@ -8,8 +8,9 @@ export const site = {
   themeColor: "#ffffff",
   /** TODO: set the production URL before launch (used for metadata, sitemap, Open Graph). */
   url: "https://example.com",
+  location: "Kaduna, Nigeria",
   contact: {
-    email: "[TODO: add email]",
+    email: "hassanolaitan033@gmail.com",
     linkedin: "[TODO: add LinkedIn URL]",
     github: "[TODO: add GitHub URL]",
   },

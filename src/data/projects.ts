@@ -2,26 +2,28 @@ import type { Project } from "./types";
 
 export const projects: Project[] = [
   {
-    slug: "sysserve-ai-engineering",
-    title: "SysServe: AI engineering",
-    category: "Internship engineering",
+    slug: "fleet-intelligence-bridge",
+    title: "Fleet Intelligence Bridge",
+    category: "Internship engineering at SysServe",
     status: "tested-locally",
     summary:
-      "AI workflow and data-processing components for a Java enterprise platform, developed and tested during an internship.",
+      "AI components connecting natural-language questions to structured fleet and maintenance data in an existing Java enterprise platform. Developed and tested during an internship.",
     highlights: [
-      "AI workflow development using Dify.",
-      "Python-based retrieval and data-processing components.",
-      "Text-to-SQL workflows.",
-      "REST API integration between Python AI services and a Java enterprise platform.",
-      "Experiments with retrieval, caching and data synchronisation.",
+      "Contributed to the design and development of an AI-enabled fleet intelligence architecture linking natural-language requests to structured fleet and maintenance information.",
+      "Developed Dify-orchestrated text-to-SQL workflows, including prompt and schema routing.",
+      "Implemented Python retrieval components: a retrieval sidecar, a user-intent registry and a semantic query benchmark suite for routing and evaluation.",
+      "Developed and tested Qdrant collection and embedding-ingestion components, with Redis-based caching and session state.",
+      "Built and tested REST API integration between the Python/Dify service layer and SysServe's existing Java-based Enterprise Asset Management (EAM) platform.",
+      "Designed query workflows that hand numerical and financial calculations to SQL execution instead of relying on LLM-generated arithmetic.",
+      "Explored data synchronisation options, including Apache Airflow DAGs and Delta Sync logic, and evaluated them before settling on a more suitable approach.",
     ],
-    technologies: ["Dify", "Python", "REST APIs", "Text-to-SQL"],
+    technologies: ["Python", "FastAPI", "SQL", "Dify", "Qdrant", "Redis"],
     featured: true,
     scopeNote:
-      "Engineering work developed and tested during an internship. It is not presented as a fully deployed production system.",
+      "Core components and integrations were developed and tested locally. The system was not deployed for regular operational use during the internship. Some experimental components were not adopted in the eventual implementation. Hassan contributed to this work as an intern; it was not a solo build.",
     statusDetail:
-      "Tested locally means the work ran and was tested in the internship environment, not that it is serving users in production.",
-    todo: ["Role title and internship dates", "Any screenshots or diagrams you can share"],
+      "Tested locally means the work ran and was tested in the internship environment. It does not mean the system was serving users in production.",
+    todo: ["Architecture diagram or screenshots you are allowed to share"],
   },
   {
     slug: "fleetiq",
@@ -46,32 +48,42 @@ export const projects: Project[] = [
   },
   {
     slug: "learning-hub-africa",
-    title: "Learning Hub Africa",
+    title: "Learning Hub Africa administration platform",
     category: "Education technology",
-    status: "unconfirmed",
+    status: "in-development",
     summary:
-      "Student onboarding, AI-assisted timetable extraction, administrative dashboards and tutor recruitment and management.",
+      "An academic administration platform for student onboarding, AI-assisted timetable extraction, administrative analytics and tutor recruitment.",
     highlights: [
-      "Student onboarding.",
-      "AI-assisted timetable extraction.",
-      "Administrative dashboards.",
-      "Tutor recruitment and management initiatives.",
+      "Implemented a student biodata onboarding workflow.",
+      "Developed an AI-assisted timetable upload module that extracts scheduling information from uploaded timetables.",
+      "Implemented an administrative dashboard with analytics, event management and an invite-only tutor recruitment funnel.",
+      "Translating organisational requirements into platform functionality and structured digital workflows.",
     ],
     technologies: [],
     featured: true,
-    scopeNote: "[TODO: state which parts are live, in development or planned.]",
-    todo: ["Status of each item: live, in development or planned", "Technologies and any screenshots"],
+    scopeNote:
+      "The platform is still being developed. Modules above are working; the whole platform is not finished. [TODO: confirm which modules are live for real users.]",
+    statusDetail:
+      "In development: the platform is being built now. Several modules work; the whole is not finished.",
+    todo: ["Which modules are live for real users", "Technologies used", "Screenshots"],
   },
   {
     slug: "ramlad-global-technologies",
     title: "Ramlad Global Technologies website",
-    category: "Web design and development",
-    status: "unconfirmed",
-    summary: "Design and development of a multi-page corporate website.",
-    highlights: ["Multi-page corporate website, designed and developed."],
+    category: "Freelance web development",
+    status: "completed",
+    summary:
+      "A multi-page corporate website presenting the organisation's services and business offerings.",
+    highlights: [
+      "Designed, developed and launched the multi-page corporate website.",
+      "Implemented responsive layouts and navigation for use across devices.",
+      "Integrated an enquiry mechanism for prospective customers.",
+      "Worked on site structure and search visibility.",
+    ],
     technologies: [],
     featured: false,
-    scopeNote: "[TODO: confirm role, dates, whether the site is live, and the link.]",
-    todo: ["Status, role, dates, live link, screenshots"],
+    scopeNote:
+      "Freelance project. [TODO: add the live link and confirm the site is still online.]",
+    todo: ["Live link", "Dates", "Technologies used", "Screenshots"],
   },
 ];

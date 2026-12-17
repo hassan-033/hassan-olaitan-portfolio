@@ -40,6 +40,9 @@ export interface ResearchItem {
   status: Status;
   stage: ResearchStage;
   summary: string;
+  /** What was actually done, as plain statements. */
+  highlights: string[];
+  technologies: string[];
   /** Published or completed results. Leave empty unless supplied. */
   results: string[];
   todo?: string[];
@@ -78,4 +81,9 @@ export interface ThinkingPiece {
   title: string;
   date: string;
   summary: string;
+}
+
+export interface SkillGroup {
+  group: string;
+  items: string[];
 }

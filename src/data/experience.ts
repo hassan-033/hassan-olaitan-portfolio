@@ -2,32 +2,54 @@ import type { EducationEntry, ExperienceEntry } from "./types";
 
 export const experience: ExperienceEntry[] = [
   {
-    organisation: "SysServe",
-    role: "[TODO: add role title]",
-    period: "[TODO: add dates]",
-    summary: "AI engineering internship.",
+    organisation: "Learning Hub Africa, AFIT",
+    role: "Director of Tutor Management and Platform Developer",
+    period: "November 2026 to present",
+    summary:
+      "Leads tutor management and contributes to the development of an academic administration platform.",
     points: [
-      "Built AI workflows with Dify and Python retrieval and data-processing components.",
-      "Developed text-to-SQL workflows.",
-      "Integrated Python AI services with a Java enterprise platform over REST APIs.",
-      "Ran experiments with retrieval, caching and data synchronisation.",
+      "Coordinates tutor engagement, assignment coordination and organisational operations.",
+      "Contributes to a platform for student onboarding, academic scheduling and organisational management.",
+      "Implemented student biodata onboarding and an AI-assisted timetable upload module.",
+      "Implemented an administrative dashboard with analytics, event management and an invite-only tutor recruitment funnel.",
+      "Translates organisational requirements into platform functionality and structured digital workflows.",
     ],
-    scopeNote: "Developed and tested during an internship; not a fully deployed production system.",
+  },
+  {
+    organisation: "SysServe",
+    role: "AI Engineering Intern (SIWES)",
+    period: "March 2026 to August 2026",
+    summary:
+      "Contributed to an AI-powered fleet intelligence architecture connecting natural-language interfaces to structured fleet and maintenance data.",
+    points: [
+      "Developed Dify-orchestrated text-to-SQL workflows with prompt and schema routing.",
+      "Implemented Python retrieval components: retrieval sidecar, user-intent registry and semantic query benchmark suite.",
+      "Developed and tested Qdrant embedding ingestion, with Redis caching and session state.",
+      "Built and tested REST API integration with SysServe's Java-based Enterprise Asset Management platform.",
+      "Evaluated data synchronisation options, including Apache Airflow DAGs and Delta Sync logic.",
+    ],
+    scopeNote:
+      "Core components were developed and tested locally. The system was not deployed for regular operational use during the internship.",
   },
   {
     organisation: "Ramlad Global Technologies",
-    role: "[TODO: add role]",
+    role: "Freelance web developer",
     period: "[TODO: add dates]",
-    summary: "Designed and developed a multi-page corporate website.",
-    points: [],
+    summary: "Designed, developed and launched a multi-page corporate website.",
+    points: [
+      "Responsive layouts and navigation across devices.",
+      "Integrated an enquiry mechanism for prospective customers.",
+      "Worked on site structure and search visibility.",
+    ],
   },
 ];
 
 export const education: EducationEntry[] = [
   {
-    institution: "[TODO: add institution]",
-    programme: "[TODO: add programme]",
-    period: "[TODO: add dates]",
-    focus: "[TODO: add final-year focus]",
+    institution: "Air Force Institute of Technology (AFIT), Kaduna, Nigeria",
+    programme: "B.Sc. Physics with Electronics",
+    period: "Expected graduation 2027",
+    focus:
+      "Mathematical modelling and differential equations; computational physics and scientific programming; electronics and applied physics; numerical and computational methods. [TODO: add final-year research focus.]",
   },
 ];
