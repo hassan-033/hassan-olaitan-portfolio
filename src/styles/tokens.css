@@ -26,7 +26,8 @@
   --font-*: initial;
   --font-serif: var(--font-newsreader), ui-serif, Georgia, "Times New Roman", serif;
   --font-serif-italic: var(--font-newsreader-italic), ui-serif, Georgia, serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans:
+    var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* ---- Type scale (rem; base 16px). Fluid only for the three largest. ---- */
   --text-*: initial;
@@ -78,7 +79,7 @@
 
   /* Spacing roles (the numeric scale is Tailwind's 4px base) */
   --gutter: 1.25rem;
-  --section-space: 4.5rem;
+  --section-space: 3.5rem;
 
   /* Motion durations */
   --duration-fast: 120ms;
@@ -95,13 +96,13 @@
 @media (min-width: 48rem) {
   :root {
     --gutter: 2rem;
-    --section-space: 6rem;
+    --section-space: 5rem;
   }
 }
 
 @media (min-width: 80rem) {
   :root {
     --gutter: 3rem;
-    --section-space: 8rem;
+    --section-space: 6.5rem;
   }
 }

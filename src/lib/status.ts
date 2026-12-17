@@ -41,7 +41,8 @@ export const STATUS: Record<Status, StatusConfig> = {
   },
   research: {
     label: "Research",
-    meaning: "Exploration or ongoing study. No published or completed results are claimed.",
+    meaning:
+      "Exploration or ongoing study. No published or completed results are claimed.",
     tone: "slate",
     filled: false,
   },
