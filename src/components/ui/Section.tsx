@@ -7,6 +7,8 @@ interface SectionProps {
   labelledBy?: string;
   tone?: "white" | "surface" | "navy";
   width?: "page" | "narrow" | "measure";
+  /** Hairline above the content, to separate consecutive white sections. */
+  rule?: boolean;
   className?: string;
   children: ReactNode;
 }
@@ -21,13 +23,20 @@ export function Section({
   labelledBy,
   tone = "white",
   width = "page",
+  rule = false,
   className,
   children,
 }: SectionProps) {
   return (
-    <section aria-labelledby={labelledBy} data-tone={tone} className={cn(TONE[tone], className)}>
-      <Container width={width} className="py-(--section-space)">
-        {children}
+    <section
+      aria-labelledby={labelledBy}
+      data-tone={tone}
+      className={cn(TONE[tone], className)}
+    >
+      <Container width={width}>
+        <div className={cn("py-(--section-space)", rule && "border-t border-line")}>
+          {children}
+        </div>
       </Container>
     </section>
   );

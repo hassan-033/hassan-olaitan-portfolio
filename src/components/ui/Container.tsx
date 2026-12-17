@@ -15,8 +15,15 @@ const WIDTH = {
   measure: "max-w-measure",
 } as const;
 
-export function Container({ as: Tag = "div", width = "page", className, children }: ContainerProps) {
+export function Container({
+  as: Tag = "div",
+  width = "page",
+  className,
+  children,
+}: ContainerProps) {
   return (
-    <Tag className={cn("mx-auto w-full px-(--gutter)", WIDTH[width], className)}>{children}</Tag>
+    <Tag className={cn("mx-auto w-full px-(--gutter)", WIDTH[width], className)}>
+      {children}
+    </Tag>
   );
 }
