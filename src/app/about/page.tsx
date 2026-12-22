@@ -1,14 +1,42 @@
 import type { Metadata } from "next";
-import { PlaceholderPage } from "@/components/ui/PlaceholderPage";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { Prose } from "@/components/ui/Prose";
+import { Section } from "@/components/ui/Section";
+import { SectionSplit } from "@/components/ui/SectionSplit";
+import { aboutBlocks, aboutIntro } from "@/data/about";
 
-export const metadata: Metadata = { title: "About", robots: { index: false } };
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Background, interests and approach: a final-year Physics with Electronics student who builds AI-enabled software and studies explainable and physics-informed machine learning.",
+  alternates: { canonical: "/about" },
+};
 
-export default function Page() {
+export default function AboutPage() {
   return (
-    <PlaceholderPage
-      title="About"
-      description="Background, approach and ambitions."
-      phase={3}
-    />
+    <>
+      <PageHeader title="About" intro={<p>{aboutIntro}</p>} />
+      {aboutBlocks.map((block) => (
+        <Section key={block.id} labelledBy={block.id} rule>
+          <SectionSplit id={block.id} title={block.title}>
+            <Prose>
+              {block.paragraphs.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+              {block.subsections?.map((s) => (
+                <div key={s.title}>
+                  <h3>{s.title}</h3>
+                  {s.paragraphs.map((p) => (
+                    <p key={p} className="mt-3">
+                      {p}
+                    </p>
+                  ))}
+                </div>
+              ))}
+            </Prose>
+          </SectionSplit>
+        </Section>
+      ))}
+    </>
   );
 }
