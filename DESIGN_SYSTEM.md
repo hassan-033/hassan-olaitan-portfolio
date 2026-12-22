@@ -102,6 +102,19 @@ Reading measure: `max-w-measure` is 68ch (target 60 to 75). Use the `Prose` comp
 
 Homepage rhythm: white sections separated by hairlines (`Section rule`), one tinted `surface` section (Areas of exploration), one navy section (Where this is going). Amber appears once on the page, as a short rule in the navy section.
 
+## Case study and diagram components (Phase 3)
+
+| Component | Purpose |
+| --- | --- |
+| `PageHeader` | `h1` plus serif lead for inner pages |
+| `ProjectEntry` | Work-page entry: status and stack on the left; problem, context, contribution, approach and current status as a definition list on the right |
+| `CaseStudyView` | Fixed order: header with role and period, status, problem, context, contribution, architecture, decisions, implementation, evidence table, scope and limits |
+| `DataTable` | Accessible table with a caption, column and row headers; scrolls inside its own container |
+| `TimelineRow` | Period on the left, content on the right |
+| `diagrams/kit` | `DiagramFrame`, `Node`, `Group`, `Arrow`, `Label` for SVG diagrams |
+
+Diagram rules: white boxes with navy outlines for built parts; dashed slate outlines for anything synthetic, simulated, explored or unconfirmed; surface-tinted groups for boundaries. Shape (solid or dashed) carries the meaning, not colour. Text is 13 units in the viewBox and the frame never shrinks below `--container-diagram` (46rem); narrower screens scroll the diagram sideways.
+
 ## Status labels
 
 Short on cards, explained on detail pages (`meaning` in `src/lib/status.ts`).

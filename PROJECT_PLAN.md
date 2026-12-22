@@ -40,8 +40,8 @@ Fonts are vendored files, not a dependency (see D3).
 ## Phases
 
 1. Foundation and design system. **Done, approved.**
-2. Global layout, navigation, home page. **Done, awaiting your review.**
-3. About, work, experience.
+2. Global layout, navigation, home page. **Done, approved.**
+3. About, work, case studies, experience. **Done, awaiting your review.**
 4. Research, ventures, thinking.
 5. Contact, responsive refinement, accessibility, SEO, performance, deployment.
 
@@ -51,6 +51,25 @@ Fonts are vendored files, not a dependency (see D3).
 - **D13 Section spacing reduced.** `--section-space` is now 56, 80 and 104px (was 72, 96, 128) after the first layout pass looked too airy between consecutive sections.
 - **D14 Home copy is my draft.** Written from the CV and brief. "How I work" paragraph 2 comes from the SysServe CV bullet on SQL doing the arithmetic. Paragraph 1, the vision statement and the four area descriptions are general statements I wrote; please edit them into your own voice. The "Legacy" line is a TODO because nothing supplied covers it.
 - **D15 Audience pathways.** Four links under the hero: recruiters to Work, founders and clients to Ventures, researchers to Research, partners to Contact.
+
+- **D16 Experience gets its own route** (`/experience`, added to the navigation) because the Phase 3 scope lists it as a page. The home "Full experience" link now points there instead of to About.
+- **D17 Work and case studies share one data model.** Each `Project` carries four short answers (problem, context, contribution, approach) used on `/work`. Depth lives in `src/data/case-studies.ts`, keyed by the same slug, rendered by one `CaseStudyView`. A project with no case study (Ramlad) has no detail route. Adding a case study means adding a data object and, if it needs a new diagram, one component and one key.
+- **D18 Computational physics and ML is a case study under `/work`**, as a project with status Research. Phase 4 will build the Research page and link to it, so the content is not duplicated.
+- **D19 Diagrams are hand-built SVG** (`components/diagrams/`) from a small kit (Node, Group, Arrow, Label). Colours come from tokens through utility classes. Each has a title, a short accessible description and a written caption. They scroll inside their own container below 46rem (`min-w-diagram`) instead of shrinking the text.
+- **D20 Evidence tables.** Each case study has one table that separates what is built, tested, deployed, simulated or only a concept. This is where SysServe's "tested locally, not deployed" and FleetIQ's "synthetic and simulated" are stated most precisely.
+- **D21 Home changes (only these).** Experience link in the navigation and footer; featured project titles link to their case studies; FleetIQ and Learning Hub cards now show their technologies; "Full experience" link target. Verified by diffing the home HTML against Phase 2.
+- **D22 Shared pieces.** `TimelineRow` (home and Experience), `PageHeader`, `DataTable`, `ProjectEntry`, `CaseStudyView`, `lib/content.ts` helpers.
+
+## Content to verify (Phase 3)
+
+Written by me from your CV, the brief and what you told me in earlier conversations. Please read these closely; anything I inferred is listed.
+
+- SysServe: the six decision paragraphs explain reasons that are general engineering rationale for each choice in your CV. Check they match your actual reasoning. The four-step Dify workflow (intent classifier, branch, SQL generator, result interpreter) and the benchmark query categories come from your earlier notes, not the CV. Which components were adopted, and the synchronisation approach chosen, are visible TODOs.
+- FleetIQ: technologies (React, TypeScript, Vite, Tailwind CSS, Recharts) come from your build specification; confirm they match what was built. The contribution wording ("product concept, specification and front-end prototype") should say exactly what you wrote versus generated.
+- Learning Hub Africa: stack (Next.js, TypeScript, Tailwind CSS, Prisma, PostgreSQL), the on-campus scope decision and the payments item come from your earlier notes, not the CV. Payments appear as "status to confirm".
+- Computational physics and ML: the explanations of LRP and PINNs describe the methods in general. Your specific equations, datasets and checks are visible TODOs.
+- About: everything is my draft. Two statements to confirm: that you are working through physics from first principles with two coursemates, starting with classical mechanics, and the sentence about education. I left out personal reading interests and venture details you have not made public.
+- Visible placeholders now on public pages: Ramlad dates and live link, education research focus, FleetIQ and research dates, SysServe adoption and synchronisation, Learning Hub live modules and timetable checking, PINN equations and checks, Legacy.
 
 ## Phase 1 verification
 
@@ -92,3 +111,12 @@ Seeded from Hassan's CV (HASSAN_ADETOLA_OLAITAN.pdf), plus the original brief fo
 - Home page client JavaScript: about 209 KB gzip across 11 files, most of it the Next.js and React runtime. I will audit it in Phase 5 with Lighthouse.
 - Visible placeholders on the home page: Ramlad dates and the Legacy line.
 - Not done: visual check, responsive check and keyboard test in a real browser (none available to me); Lighthouse.
+
+## Phase 3 verification
+
+- `npm run lint`, `npm run typecheck`, `npm run build`: pass. Four case studies are prerendered; unknown slugs return 404 (`dynamicParams = false`).
+- 14 routes checked: all return 200 except the two expected 404s (`/work/nope` and `/work/ramlad-global-technologies`, which has no case study). Zero broken internal links; every in-page anchor resolves; no duplicate ids; every `aria-labelledby` resolves; one `h1` per page.
+- Home HTML diffed against the Phase 2 build: only the changes listed in D21.
+- FleetIQ's status block states synthetic data and simulated AI; SysServe's states the work was not deployed. Both appear before the problem statement.
+- `/about`, `/work`, `/experience` and the case studies are indexable with per-page titles, descriptions and canonical paths. The canonical host is still the placeholder `example.com` until a production URL is set. `/research`, `/ventures`, `/thinking`, `/contact` remain noindex placeholders.
+- Not done: visual and responsive check, keyboard test and screen-reader check in a real browser; Lighthouse; Open Graph images and structured data (Phase 5).
