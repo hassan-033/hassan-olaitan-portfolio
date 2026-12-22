@@ -57,6 +57,7 @@
   /* ---- Layout measures (max-w-page, max-w-measure, max-w-narrow) ---- */
   --container-page: 72rem;
   --container-narrow: 48rem;
+  --container-diagram: 46rem; /* minimum width of an architecture diagram before it scrolls */
   --container-measure: 68ch; /* reading measure, within the 60-75 character target */
 
   /* ---- Radii ---- */

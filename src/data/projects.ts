@@ -19,6 +19,14 @@ export const projects: Project[] = [
     ],
     technologies: ["Python", "FastAPI", "SQL", "Dify", "Qdrant", "Redis"],
     featured: true,
+    problem:
+      "People who run fleets need answers from structured fleet and maintenance data, including imprecise questions such as which vehicles are due for maintenance, without writing SQL.",
+    context:
+      "SIWES internship at SysServe, March to August 2026, alongside an existing Java-based Enterprise Asset Management platform.",
+    contribution:
+      "Contributed to the AI layer: text-to-SQL workflows, retrieval components, embedding ingestion, caching and the REST integration.",
+    approach:
+      "A Dify-orchestrated workflow classifies the question, routes it to the right prompt and schema, generates SQL, and leaves arithmetic to the database.",
     scopeNote:
       "Core components and integrations were developed and tested locally. The system was not deployed for regular operational use during the internship. Some experimental components were not adopted in the eventual implementation. Hassan contributed to this work as an intern; it was not a solo build.",
     statusDetail:
@@ -38,13 +46,23 @@ export const projects: Project[] = [
       "Predictive-maintenance concepts.",
       "AI-assisted institutional decision support.",
     ],
-    technologies: [],
+    technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "Recharts"],
     featured: true,
+    problem:
+      "FleetIQ explores whether an institution's fleet data could become one clear picture of fuel use, maintenance and cost that supports decisions.",
+    context:
+      "Product exploration built as a demonstration for institutional audiences. Synthetic data and simulated AI; no real fleet data.",
+    contribution: "Product concept, specification and the front-end prototype.",
+    approach:
+      "A front-end-only application with a synthetic dataset and simulated AI insights, so the idea can be judged without a backend or real data.",
     scopeNote:
       "FleetIQ is a functional prototype and product exploration. It uses synthetic data and simulated AI. It has no real fleet data, customers or deployments.",
     statusDetail:
       "Prototype: a working demonstration to explore the idea, using synthetic data and simulated AI.",
-    todo: ["Technology list for the prototype", "Screenshots of the prototype"],
+    todo: [
+      "Confirm technology list (taken from the build specification)",
+      "Screenshots of the prototype",
+    ],
   },
   {
     slug: "learning-hub-africa",
@@ -59,13 +77,25 @@ export const projects: Project[] = [
       "Implemented an administrative dashboard with analytics, event management and an invite-only tutor recruitment funnel.",
       "Translating organisational requirements into platform functionality and structured digital workflows.",
     ],
-    technologies: [],
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL"],
     featured: true,
+    problem:
+      "An organisation that runs paid tutorial classes needs one place to onboard students, work around their timetables and manage tutors.",
+    context:
+      "Learning Hub Africa at AFIT. Director of Tutor Management and platform developer, November 2026 to present.",
+    contribution:
+      "Implemented student onboarding, AI-assisted timetable upload, and an administrative dashboard with analytics, events and invite-only tutor recruitment.",
+    approach:
+      "A modular Next.js and TypeScript application with a PostgreSQL database. Classes are held on campus, so the platform handles administration, not teaching delivery.",
     scopeNote:
       "The platform is still being developed. Modules above are working; the whole platform is not finished. [TODO: confirm which modules are live for real users.]",
     statusDetail:
       "In development: the platform is being built now. Several modules work; the whole is not finished.",
-    todo: ["Which modules are live for real users", "Technologies used", "Screenshots"],
+    todo: [
+      "Which modules are live for real users",
+      "Confirm technology list",
+      "Screenshots",
+    ],
   },
   {
     slug: "ramlad-global-technologies",
@@ -82,8 +112,47 @@ export const projects: Project[] = [
     ],
     technologies: [],
     featured: false,
+    problem:
+      "A business needed a clear public web presence for its services and a way for prospective customers to enquire.",
+    context: "Freelance engagement.",
+    contribution: "Design, development and launch of the site.",
+    approach:
+      "A responsive multi-page structure with clear navigation, an enquiry mechanism and attention to site structure for search visibility.",
     scopeNote:
       "Freelance project. [TODO: add the live link and confirm the site is still online.]",
     todo: ["Live link", "Dates", "Technologies used", "Screenshots"],
+  },
+  {
+    slug: "computational-physics-and-machine-learning",
+    title: "Computational physics and machine learning",
+    category: "Research and scientific computing",
+    status: "research",
+    summary:
+      "Two explorations in trustworthy machine learning: explaining a text classifier with Layer-wise Relevance Propagation, and building physical law into a neural network that solves a differential equation.",
+    highlights: [
+      "Developed a CNN-based text classifier as part of an academic research project.",
+      "Applied Layer-wise Relevance Propagation to examine how input features contribute to predictions.",
+      "Implemented a physics-informed neural network for second-order differential equations in TensorFlow.",
+      "Incorporated physical constraints into the training objective.",
+    ],
+    technologies: ["Python", "TensorFlow", "Google Colab", "NumPy", "Matplotlib"],
+    featured: false,
+    problem:
+      "Neural networks give answers without reasons. Which words drive a text classifier's decision, and can physical law be built into training so a network solves a differential equation?",
+    context:
+      "Academic research and exploration alongside the B.Sc. Physics with Electronics at AFIT.",
+    contribution:
+      "Developed a CNN text classifier and applied LRP to it; implemented a physics-informed neural network in TensorFlow.",
+    approach:
+      "One strand explains a trained model after the fact (LRP). The other puts physics inside the training objective (PINN).",
+    scopeNote:
+      "Research exploration. No published or completed results are claimed. Computational space physics is a final-year research direction; no results from it are claimed.",
+    statusDetail:
+      "Research: exploration and ongoing study. Described as work done and questions asked, not as findings.",
+    todo: [
+      "Results, write-ups or notebook links",
+      "Equations solved and how the PINN was checked",
+      "Dataset and framework for the CNN",
+    ],
   },
 ];

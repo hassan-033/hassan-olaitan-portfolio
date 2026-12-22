@@ -17,6 +17,7 @@ export const site = {
   dimensions: ["Science", "Engineering", "Entrepreneurship", "Leadership", "Legacy"],
   nav: [
     { href: "/work", label: "Work" },
+    { href: "/experience", label: "Experience" },
     { href: "/research", label: "Research" },
     { href: "/ventures", label: "Ventures" },
     { href: "/thinking", label: "Thinking" },

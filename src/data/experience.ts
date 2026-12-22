@@ -3,6 +3,7 @@ import type { EducationEntry, ExperienceEntry } from "./types";
 export const experience: ExperienceEntry[] = [
   {
     organisation: "Learning Hub Africa, AFIT",
+    projectSlug: "learning-hub-africa",
     role: "Director of Tutor Management and Platform Developer",
     period: "November 2026 to present",
     summary:
@@ -17,6 +18,7 @@ export const experience: ExperienceEntry[] = [
   },
   {
     organisation: "SysServe",
+    projectSlug: "fleet-intelligence-bridge",
     role: "AI Engineering Intern (SIWES)",
     period: "March 2026 to August 2026",
     summary:

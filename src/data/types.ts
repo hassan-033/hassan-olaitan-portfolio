@@ -24,6 +24,11 @@ export interface Project {
   highlights: string[];
   technologies: string[];
   featured: boolean;
+  /** Short framing shown on the Work page. Full depth lives in the case study. */
+  problem: string;
+  context: string;
+  contribution: string;
+  approach: string;
   /** Plain statement of what this is not (scope and limits). Shown on the detail page. */
   scopeNote: string;
   /** Extra sentence on the detail page clarifying what the status means for this item. */
@@ -66,6 +71,8 @@ export interface ExperienceEntry {
   summary: string;
   points: string[];
   scopeNote?: string;
+  /** Slug of the related case study, if one exists. */
+  projectSlug?: string;
   todo?: string[];
 }
 
@@ -86,4 +93,45 @@ export interface ThinkingPiece {
 export interface SkillGroup {
   group: string;
   items: string[];
+}
+
+export type DiagramKey = "sysserve" | "fleetiq" | "learning-hub" | "research";
+
+export interface Decision {
+  title: string;
+  /** Paragraphs explaining the decision and the reasoning behind it. */
+  reasoning: string[];
+}
+
+export interface EvidenceTable {
+  heading: string;
+  intro?: string;
+  columns: string[];
+  rows: string[][];
+  /** Paragraphs shown under the table. */
+  notes?: string[];
+}
+
+/** Depth for the most substantial projects. Keyed by the matching Project slug. */
+export interface CaseStudy {
+  slug: string;
+  role: string;
+  period: string;
+  problem: string[];
+  context: string[];
+  contribution: string[];
+  diagram: { key: DiagramKey; title: string; caption: string };
+  decisions: Decision[];
+  implementation: string[];
+  evidence: EvidenceTable;
+  limits: string[];
+  /** Open items for Hassan. Not rendered. */
+  openItems?: string[];
+}
+
+export interface AboutBlock {
+  id: string;
+  title: string;
+  paragraphs: string[];
+  subsections?: Array<{ title: string; paragraphs: string[] }>;
 }
