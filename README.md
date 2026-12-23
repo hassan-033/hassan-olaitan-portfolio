@@ -31,9 +31,11 @@ Add an object to the relevant file in `src/data/`. A new case study is an object
 
 ## Docs
 
+- `docs/CONTENT_VERIFICATION.md`: internal list of confirmed facts, removed claims and open items
+
 - `PROJECT_PLAN.md`: objectives, architecture, dependencies, decisions, phases, open questions
 - `DESIGN_SYSTEM.md`: tokens, contrast decisions, type scale, reference principles
 
 ## Current state
 
-Phase 3 (About, Work, case studies, Experience) complete, pending review. `/research`, `/ventures`, `/thinking` and `/contact` are placeholders built in Phases 4 and 5. `/design-system` is a temporary reference page.
+Phase 3 (About, Work, case studies, Experience) complete and corrected after review, pending approval. `/research`, `/ventures`, `/thinking` and `/contact` are placeholders built in Phases 4 and 5. `/design-system` is a temporary reference page.

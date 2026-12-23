@@ -41,7 +41,7 @@ Fonts are vendored files, not a dependency (see D3).
 
 1. Foundation and design system. **Done, approved.**
 2. Global layout, navigation, home page. **Done, approved.**
-3. About, work, case studies, experience. **Done, awaiting your review.**
+3. About, work, case studies, experience. **Done, corrected after review; awaiting your approval.**
 4. Research, ventures, thinking.
 5. Contact, responsive refinement, accessibility, SEO, performance, deployment.
 
@@ -60,16 +60,9 @@ Fonts are vendored files, not a dependency (see D3).
 - **D21 Home changes (only these).** Experience link in the navigation and footer; featured project titles link to their case studies; FleetIQ and Learning Hub cards now show their technologies; "Full experience" link target. Verified by diffing the home HTML against Phase 2.
 - **D22 Shared pieces.** `TimelineRow` (home and Experience), `PageHeader`, `DataTable`, `ProjectEntry`, `CaseStudyView`, `lib/content.ts` helpers.
 
-## Content to verify (Phase 3)
+## Content verification
 
-Written by me from your CV, the brief and what you told me in earlier conversations. Please read these closely; anything I inferred is listed.
-
-- SysServe: the six decision paragraphs explain reasons that are general engineering rationale for each choice in your CV. Check they match your actual reasoning. The four-step Dify workflow (intent classifier, branch, SQL generator, result interpreter) and the benchmark query categories come from your earlier notes, not the CV. Which components were adopted, and the synchronisation approach chosen, are visible TODOs.
-- FleetIQ: technologies (React, TypeScript, Vite, Tailwind CSS, Recharts) come from your build specification; confirm they match what was built. The contribution wording ("product concept, specification and front-end prototype") should say exactly what you wrote versus generated.
-- Learning Hub Africa: stack (Next.js, TypeScript, Tailwind CSS, Prisma, PostgreSQL), the on-campus scope decision and the payments item come from your earlier notes, not the CV. Payments appear as "status to confirm".
-- Computational physics and ML: the explanations of LRP and PINNs describe the methods in general. Your specific equations, datasets and checks are visible TODOs.
-- About: everything is my draft. Two statements to confirm: that you are working through physics from first principles with two coursemates, starting with classical mechanics, and the sentence about education. I left out personal reading interests and venture details you have not made public.
-- Visible placeholders now on public pages: Ramlad dates and live link, education research focus, FleetIQ and research dates, SysServe adoption and synchronisation, Learning Hub live modules and timetable checking, PINN equations and checks, Legacy.
+Phase 3 content was corrected after Hassan's review. Confirmed facts, removed claims and open items are tracked in `docs/CONTENT_VERIFICATION.md`, not on public pages. Public pages contain no `[TODO]` text.
 
 ## Phase 1 verification
 
@@ -120,3 +113,10 @@ Seeded from Hassan's CV (HASSAN_ADETOLA_OLAITAN.pdf), plus the original brief fo
 - FleetIQ's status block states synthetic data and simulated AI; SysServe's states the work was not deployed. Both appear before the problem statement.
 - `/about`, `/work`, `/experience` and the case studies are indexable with per-page titles, descriptions and canonical paths. The canonical host is still the placeholder `example.com` until a production URL is set. `/research`, `/ventures`, `/thinking`, `/contact` remain noindex placeholders.
 - Not done: visual and responsive check, keyboard test and screen-reader check in a real browser; Lighthouse; Open Graph images and structured data (Phase 5).
+
+## Phase 3 revision verification
+
+- Corrections applied from the review: FleetIQ stack and contribution, SysServe specifics, Learning Hub Africa modules and stack, research strands, About claims, LinkedIn and GitHub links, public TODO removal.
+- A scan of `src/` finds no `[TODO` text outside the placeholder helper, and no React, Vite, Recharts, Prisma or PostgreSQL references in project content.
+- Lint, type-check and production build: pass. Routes and links re-crawled; see the summary in the revision hand-off.
+- Not started: Phase 4.
