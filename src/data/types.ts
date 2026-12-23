@@ -39,28 +39,83 @@ export interface Project {
 
 export type ResearchStage = "exploration" | "ongoing-study";
 
+/** A section of detail-page content: paragraphs, bullet points, or both. Omit when there is nothing verified to say. */
+export interface TextBlock {
+  paragraphs?: string[];
+  points?: string[];
+}
+
+export interface ResourceLink {
+  label: string;
+  href: string;
+}
+
 export interface ResearchItem {
   slug: string;
   title: string;
   status: Status;
   stage: ResearchStage;
   summary: string;
+  /** Methodology and technical areas, shown on the index and detail page. */
+  areas: string[];
   /** What was actually done, as plain statements. */
   highlights: string[];
   technologies: string[];
   /** Published or completed results. Leave empty unless supplied. */
   results: string[];
+
+  // Detail-page sections. Each is rendered only if present and non-empty.
+  overview?: TextBlock;
+  question?: TextBlock;
+  context?: TextBlock;
+  methodology?: TextBlock;
+  computational?: TextBlock;
+  contribution?: TextBlock;
+  /** Explains the current status in this item's own terms. */
+  statusNote?: TextBlock;
+  /** Verified observations only. Never filled with expectations. */
+  observations?: TextBlock;
+  limitations?: TextBlock;
+  future?: TextBlock;
+  resources?: ResourceLink[];
+  /** Related engineering case study under /work. */
+  caseStudySlug?: string;
+  /** Internal open items. Never rendered. */
   todo?: string[];
+}
+
+export interface StructureItem {
+  title: string;
+  description: string;
+  /** What kind of thing this is, e.g. "Interface on synthetic data", "Simulated", "Working". */
+  nature?: string;
 }
 
 export interface Venture {
   slug: string;
   title: string;
   status: Status;
+  category: string;
   summary: string;
-  /** Sub-items with their own status, e.g. Learning Hub Africa components. */
-  items?: Array<{ title: string; status: Status }>;
+  /** One line on Hassan's role, shown on the index. */
+  role: string;
+  /** What this stage means for this venture specifically. */
+  statusDetail: string;
+  /** What is not claimed. Shown with the stage. */
   scopeNote: string;
+
+  // Detail-page sections. Each is rendered only if present and non-empty.
+  overview?: TextBlock;
+  problem?: TextBlock;
+  users?: TextBlock;
+  structure?: StructureItem[];
+  contribution?: TextBlock;
+  exists?: TextBlock;
+  remaining?: TextBlock;
+  future?: TextBlock;
+  /** Related case study under /work. */
+  caseStudySlug?: string;
+  /** Internal open items. Never rendered. */
   todo?: string[];
 }
 
@@ -83,11 +138,33 @@ export interface EducationEntry {
   focus: string;
 }
 
+export type ThinkingTopic =
+  | "engineering"
+  | "science"
+  | "entrepreneurship"
+  | "leadership"
+  | "education"
+  | "learning";
+
+export type ArticleBlock =
+  | { type: "paragraph"; text: string }
+  | { type: "heading"; text: string }
+  | { type: "subheading"; text: string }
+  | { type: "quote"; text: string; cite?: string }
+  | { type: "list"; items: string[]; ordered?: boolean };
+
+/** A published piece of writing. Adding one means adding an object to src/data/thinking.ts. */
 export interface ThinkingPiece {
   slug: string;
   title: string;
+  /** ISO date, e.g. 2027-01-15. */
   date: string;
   summary: string;
+  topic: ThinkingTopic;
+  /** Optional override. Otherwise computed from the body. */
+  readingMinutes?: number;
+  body: ArticleBlock[];
+  related?: ResourceLink[];
 }
 
 export interface SkillGroup {
