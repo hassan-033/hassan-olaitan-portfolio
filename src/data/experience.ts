@@ -36,7 +36,7 @@ export const experience: ExperienceEntry[] = [
   {
     organisation: "Ramlad Global Technologies",
     role: "Freelance web developer",
-    period: "[TODO: add dates]",
+    period: "Freelance",
     summary: "Designed, developed and launched a multi-page corporate website.",
     points: [
       "Responsive layouts and navigation across devices.",
@@ -52,6 +52,6 @@ export const education: EducationEntry[] = [
     programme: "B.Sc. Physics with Electronics",
     period: "Expected graduation 2027",
     focus:
-      "Mathematical modelling and differential equations; computational physics and scientific programming; electronics and applied physics; numerical and computational methods. [TODO: add final-year research focus.]",
+      "Mathematical modelling and differential equations; computational physics and scientific programming; electronics and applied physics; numerical and computational methods. Final-year research in computational space physics.",
   },
 ];

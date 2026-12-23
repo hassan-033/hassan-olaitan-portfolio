@@ -1,6 +1,6 @@
 export interface Dimension {
   name: string;
-  /** Grounded in supplied content. Placeholder text is marked [TODO]. */
+  /** Grounded in supplied content. Legacy is held back until Hassan supplies his own wording. */
   evidence: string;
 }
 
@@ -23,10 +23,6 @@ export const vision = {
     {
       name: "Leadership",
       evidence: "Director of Tutor Management at Learning Hub Africa.",
-    },
-    {
-      name: "Legacy",
-      evidence: "[TODO: Hassan to say in his own words what legacy means to him.]",
     },
   ] satisfies Dimension[],
 };

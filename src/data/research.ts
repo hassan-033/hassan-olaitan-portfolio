@@ -48,10 +48,16 @@ export const research: ResearchItem[] = [
     title: "Computational space physics",
     status: "research",
     stage: "exploration",
-    summary: "A final-year research direction in computational space physics.",
-    highlights: [],
+    summary:
+      "Final-year research in computational space physics. An ongoing research direction at the proposal and methodology stage.",
+    highlights: [
+      "Developing a research proposal that specifies the data and its duration, nowcasting and forecasting approaches, and the models to be used or developed.",
+    ],
     technologies: [],
     results: [],
-    todo: ["Describe the final-year research direction; the CV does not cover it"],
+    todo: [
+      "Whether to name the supervisor publicly",
+      "Final scope once the proposal is approved",
+    ],
   },
 ];

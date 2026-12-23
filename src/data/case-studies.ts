@@ -15,37 +15,37 @@ export const caseStudies: CaseStudy[] = [
     ],
     contribution: [
       "Contributed to the design and development of the Fleet Intelligence Bridge, an AI-enabled architecture connecting natural-language requests to structured fleet and maintenance information.",
-      "Developed Dify-orchestrated text-to-SQL workflows, including prompt and schema routing.",
+      "Developed Dify-orchestrated text-to-SQL workflows, including prompt and schema routing, and ran them locally.",
       "Implemented Python retrieval components: a retrieval sidecar, a user-intent registry and a semantic query benchmark suite for routing and evaluation.",
-      "Developed and tested Qdrant collection and embedding-ingestion components, with Redis-based caching and session state.",
+      "Worked on Qdrant embedding ingestion for semantic retrieval, and on Redis-based caching and session state.",
       "Built and tested the REST API integration between the Python and Dify layer and the Java-based EAM platform.",
-      "Explored data synchronisation options, including Apache Airflow DAGs and Delta Sync logic.",
+      "Explored data synchronisation options, including Apache Airflow DAGs and Delta Sync logic, experimentally.",
     ],
     diagram: {
       key: "sysserve",
       title: "Fleet Intelligence Bridge: simplified component diagram",
       caption:
-        "A question enters a four-step Dify workflow: intent classification, a conditional branch, SQL generation with schema routing, and result interpretation. A Python retrieval sidecar (intent registry, Qdrant, Redis) supports the workflow. SQL execution against fleet and maintenance data does the arithmetic. A REST API connects the AI layer to the existing Java EAM platform. A dashed box marks synchronisation approaches that were explored and not taken as the final approach. The diagram is simplified and shows relationships, not a deployment.",
+        "A natural-language question goes to Dify workflows that route it to a prompt and schema and generate SQL. SQL execution against fleet and maintenance data does the arithmetic. A Python retrieval sidecar (intent registry, Qdrant, Redis) supports the workflows, and a semantic query benchmark evaluates query routing. A REST API connects the AI layer to the existing Java EAM platform. A dashed box marks synchronisation approaches that were explored experimentally and are not part of the final implementation. The diagram is simplified and shows relationships, not a deployment.",
     },
     decisions: [
       {
         title: "Route the question before generating SQL",
         reasoning: [
-          "The workflow classifies intent first and then branches, so the SQL generator receives a prompt and schema scoped to the kind of question being asked. Writing SQL against a narrow, relevant slice of the schema leaves less room to choose the wrong table.",
+          "The workflow uses prompt and schema routing, so the SQL generator works from a prompt and schema scoped to the kind of question being asked. Writing SQL against a narrow, relevant slice of the schema leaves less room to choose the wrong table.",
           "It also makes failures easier to locate. A bad answer is either a routing error or a generation error, not a vague mixture of the two.",
         ],
       },
       {
         title: "Keep arithmetic out of the model",
         reasoning: [
-          "Numerical and financial calculations are delegated to SQL execution. The model translates: question to query, and result to explanation. The database does the sums, averages and cost totals.",
+          "Numerical and financial calculations are delegated to SQL execution. The model translates a question into a query. The database does the sums, averages and cost totals.",
           "This makes every number in an answer traceable to a query that can be inspected, which matters when the numbers are costs.",
         ],
       },
       {
         title: "Add semantic retrieval for imprecise questions",
         reasoning: [
-          "A question like which vehicles are due for maintenance does not map onto one column. A retrieval sidecar with a user-intent registry and Qdrant embeddings lets the system match imprecise phrasing to known intents and schema concepts before SQL is generated.",
+          "A question like which vehicles are due for maintenance does not map onto one column. A retrieval sidecar with a user-intent registry and Qdrant embeddings lets the system match imprecise phrasing to known intents before SQL is generated.",
           "Redis supplies caching and session state, so repeated work is not redone and a conversation can carry context.",
         ],
       },
@@ -65,35 +65,43 @@ export const caseStudies: CaseStudy[] = [
       {
         title: "Evaluate synchronisation options before committing",
         reasoning: [
-          "I explored Apache Airflow DAGs and Delta Sync logic for keeping data in step, and evaluated them before settling on a more suitable approach.",
-          "[TODO: describe the approach that was chosen and why the alternatives were set aside.]",
+          "I explored Apache Airflow DAGs and Delta Sync logic for data synchronisation and evaluated them before settling on a more suitable approach. Both were experimental and are not part of the final implementation.",
+          "Trying them was cheap compared with building the system around the wrong one.",
         ],
       },
     ],
     implementation: [
-      "Dify workflow with four steps: intent classifier, conditional branch, SQL generator with schema routing, and result interpreter.",
-      "Python services, built with FastAPI, for the retrieval components and the user-intent registry.",
-      "Qdrant collections with an embedding-ingestion component for semantic retrieval.",
+      "Dify workflows for text-to-SQL, with prompt and schema routing.",
+      "Python services for the retrieval sidecar and the user-intent registry.",
+      "A semantic query benchmark suite for query routing and evaluation.",
+      "Embedding ingestion for Qdrant collections, used for semantic retrieval.",
       "Redis for caching and session state.",
       "A REST integration layer between the AI service and the Java EAM platform.",
-      "A semantic query benchmark suite covering query categories such as reliability, predictive maintenance, cost and fleet status.",
     ],
     evidence: {
       heading: "Developed, tested and deployed",
       intro:
-        "These are different claims, so they are kept apart. The internship project status was: core components and integrations were developed and tested locally, and the system was not deployed for regular operational use.",
-      columns: ["Component", "Developed and tested locally", "Deployed for regular use"],
+        "These are different claims, so they are kept apart. The internship project status was: components were developed and tested locally, and the system was not deployed for regular operational use.",
+      columns: ["Component", "Status", "Deployed for regular use"],
       rows: [
-        ["Dify text-to-SQL workflows with prompt and schema routing", "Yes", "No"],
-        ["Retrieval sidecar and user-intent registry", "Yes", "No"],
-        ["Semantic query benchmark suite", "Yes", "No"],
-        ["Qdrant collection and embedding ingestion", "Yes", "No"],
-        ["Redis caching and session state", "Yes", "No"],
-        ["REST integration with the Java EAM platform", "Yes", "No"],
-        ["Airflow DAGs and Delta Sync logic", "Explored, not the final approach", "No"],
+        [
+          "Dify text-to-SQL workflows with prompt and schema routing",
+          "Developed and run locally",
+          "No",
+        ],
+        ["Retrieval sidecar and user-intent registry", "Developed locally", "No"],
+        ["Semantic query benchmark suite", "Developed locally", "No"],
+        ["Qdrant embedding ingestion", "Developed and tested locally", "No"],
+        ["Redis caching and session state", "Developed and tested locally", "No"],
+        ["REST integration with the Java EAM platform", "Built and tested locally", "No"],
+        [
+          "Airflow DAGs and Delta Sync logic",
+          "Explored experimentally; not in the final implementation",
+          "No",
+        ],
       ],
       notes: [
-        "Adopted in the eventual implementation: some experimental components were not adopted. [TODO: specify which components were adopted and which were not.]",
+        "Some experimental components were not adopted in the eventual implementation. Airflow DAGs and Delta Sync logic are among them.",
       ],
     },
     limits: [
@@ -103,28 +111,30 @@ export const caseStudies: CaseStudy[] = [
       "No accuracy, latency, usage or cost figures are claimed.",
     ],
     openItems: [
-      "Which components were adopted into the eventual implementation",
-      "The synchronisation approach that was chosen and why",
+      "Which other experimental components were not adopted",
+      "The approach chosen instead of Airflow and Delta Sync",
+      "The exact Dify workflow structure and the benchmark categories",
       "Any benchmark results you are allowed to share",
-      "Check the query categories listed under implementation",
     ],
   },
   {
     slug: "fleetiq",
-    role: "Product concept, specification and front-end prototype",
-    period: "[TODO: add dates]",
+    role: "Product concept, design and prototype implementation",
+    period: "2026",
     problem: [
       "Fleet cost and condition information is often spread across fuel records, maintenance logs and vehicle registers. FleetIQ explores whether bringing these into one view could support institutional decisions: where fuel use looks unusual, which vehicles keep returning for maintenance, and what a fleet costs to run.",
       "It is a product exploration. The question it answers is not whether a model works but whether this is a view worth building for real.",
     ],
     context: [
-      "FleetIQ is a front-end prototype made as a demonstration for institutional audiences such as university administrators and potential partners. It has no backend, uses synthetic data, and the AI behaviour is simulated.",
+      "FleetIQ is a front-end prototype made as a demonstration for institutional audiences such as university administrators and potential partners. It has no backend, is not connected to any real institutional vehicles, uses synthetic data, and the AI behaviour is simulated.",
       "Nothing on this page, or in the prototype, should be read as evidence of customers, deployments or measured results. There are none.",
     ],
     contribution: [
-      "Defined the product concept and wrote the specification for the screens and the story they tell.",
-      "Produced the front-end prototype: fleet intelligence and operational monitoring views, fuel consumption analysis, and predictive-maintenance concepts.",
-      "Designed the synthetic dataset and the simulated AI-assisted insights that support the walkthrough.",
+      "Developed the product concept and framed the institutional problem it addresses.",
+      "Defined the modules and functionality: fleet intelligence and operational monitoring, fuel consumption analysis, and predictive-maintenance concepts.",
+      "Designed the prototype experience.",
+      "Wrote the original HTML, CSS and JavaScript implementation.",
+      "Defined the synthetic demonstration data and the simulated AI-assisted insights.",
     ],
     diagram: {
       key: "fleetiq",
@@ -142,7 +152,7 @@ export const caseStudies: CaseStudy[] = [
       {
         title: "Simulate the AI instead of faking a product",
         reasoning: [
-          "The AI-assisted insights are simulated. They show the kind of decision support a real model could provide, in the format a decision-maker would see it.",
+          "The AI-assisted insights are simulated rather than generated by a real predictive system. They show the kind of decision support a real model could provide, in the format a decision-maker would see it.",
           "This lets someone judge whether the format is useful without depending on a model, a backend or access to real data. It also means the prototype makes no claim about model accuracy, because there is no model.",
         ],
       },
@@ -160,8 +170,8 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     implementation: [
-      "React and TypeScript front end built with Vite and styled with Tailwind CSS.",
-      "Charts for fuel and cost analysis built with Recharts.",
+      "A self-contained front-end prototype written in HTML, CSS and JavaScript.",
+      "Charts and indicators drawn as inline SVG.",
       "A bundled synthetic dataset of vehicles, fuel records and maintenance records.",
       "Scripted AI-assisted insights shown alongside the data.",
     ],
@@ -199,15 +209,16 @@ export const caseStudies: CaseStudy[] = [
     },
     limits: [
       "All data is synthetic and the AI behaviour is simulated.",
-      "No backend, no integration with a real fleet system.",
+      "No backend, and no integration with a real fleet system.",
       "No customers, deployments or validated results.",
       "It is a prototype and a product exploration, not a product.",
     ],
     openItems: [
-      "Dates",
-      "Confirm the technology list matches what was built",
-      "Confirm which parts you wrote yourself and which were generated with AI assistance, so the contribution wording is exact",
-      "Screenshots of the prototype",
+      "Confirm the prototype has been run and tested in a browser since it was first shared",
+      "Whether it was later rebuilt with another framework",
+      "Exact dates",
+      "Screenshots",
+      "Where any later AI-assisted development should be distinguished from your own implementation",
     ],
   },
   {
@@ -215,8 +226,8 @@ export const caseStudies: CaseStudy[] = [
     role: "Director of Tutor Management and Platform Developer",
     period: "November 2026 to present",
     problem: [
-      "Learning Hub, an organisation within AFIT, runs paid tutorial classes. Running them means collecting student information, finding times that fit around each student's lecture timetable, and recruiting and managing tutors. Without a shared system these are separate chores handled in separate places.",
-      "The platform's job is to put onboarding, scheduling and tutor management behind one administrative view.",
+      "Learning Hub, an organisation within AFIT, runs paid tutorial classes. Running them means collecting student information, finding times that fit around each student's lecture timetable, managing events, and recruiting and managing tutors. Without a shared system these are separate chores handled in separate places.",
+      "The platform's job is to put onboarding, scheduling, events and tutor management behind one administrative view.",
     ],
     context: [
       "I am both the person coordinating tutors and one of the people building the platform. That combination matters: requirements come from the daily work of engaging and assigning tutors rather than from a specification written at a distance.",
@@ -226,14 +237,15 @@ export const caseStudies: CaseStudy[] = [
       "Coordinate tutor management: tutor engagement, assignment coordination and organisational operations.",
       "Implemented a student biodata onboarding workflow.",
       "Developed an AI-assisted timetable upload module that extracts and processes scheduling information from uploaded timetables.",
-      "Implemented an administrative dashboard with analytics, event management and an invite-only tutor recruitment funnel.",
+      "Implemented an administrative dashboard with analytics and event management.",
+      "Implemented an invite-only tutor recruitment funnel.",
       "Translate organisational requirements into platform functionality and structured digital workflows.",
     ],
     diagram: {
       key: "learning-hub",
       title: "Learning Hub Africa platform: modules and users",
       caption:
-        "Students use biodata onboarding and timetable upload. Tutor management uses the administrative dashboard. Invited tutors enter through the invite-only recruitment funnel. All modules sit in one Next.js and TypeScript application backed by a PostgreSQL database through Prisma. Online payments were in the first-phase scope and their status is to be confirmed, shown dashed.",
+        "Students use biodata onboarding and timetable upload. Tutor management uses the administrative dashboard, which covers analytics and event management. Invited tutors enter through the invite-only recruitment funnel. All modules belong to one platform.",
     },
     decisions: [
       {
@@ -246,94 +258,90 @@ export const caseStudies: CaseStudy[] = [
         title: "Extract timetables instead of retyping them",
         reasoning: [
           "Finding times that suit a class means knowing when students are already busy. Typing timetables in by hand is slow and error-prone, so the module extracts scheduling information from an uploaded timetable.",
-          "The module is described as AI-assisted on purpose: extraction feeds scheduling, and does not replace a person checking it. [TODO: describe how extracted schedules are checked or corrected.]",
         ],
       },
       {
         title: "Recruit tutors by invitation",
         reasoning: [
-          "The tutor funnel is invite-only. The organisation decides who can enter the system, and each tutor can be traced to an invitation.",
+          "Entry to the tutor funnel is by invitation, so the organisation decides who can apply instead of leaving the funnel open.",
         ],
       },
       {
-        title: "Keep the code modular with strict TypeScript",
+        title: "Build from the operating role",
         reasoning: [
-          "Interface components, database queries and API routes are kept in separate modules. A change to one, such as swapping a payment provider, then does not spread through the others, and strict typing catches mismatches early.",
+          "Because I coordinate tutors as well as build the platform, I can test each workflow against how the work is actually done, and change the workflow when it does not fit.",
         ],
       },
     ],
     implementation: [
-      "Next.js (App Router) and TypeScript, styled with Tailwind CSS.",
-      "PostgreSQL database accessed through Prisma.",
-      "Student biodata onboarding with a personal account for each student.",
+      "Student biodata onboarding.",
       "Timetable upload with AI-assisted extraction of schedules.",
-      "Administrative dashboard: analytics, event management and invite-only tutor recruitment.",
+      "Administrative dashboard with analytics and event management.",
+      "Invite-only tutor recruitment funnel.",
     ],
     evidence: {
       heading: "Module status",
       intro:
-        "The platform is still in development. Modules below are described as the CV records them. Which modules are live for real users has not been confirmed.",
-      columns: ["Module", "What it does", "Build status"],
+        "These modules work. The platform as a whole is still in development, and this page does not claim real-world usage.",
+      columns: ["Module", "What it does", "Status"],
       rows: [
         [
           "Student biodata onboarding",
           "Collects and manages student information",
-          "Implemented",
+          "Working",
         ],
         [
           "Timetable upload",
           "Extracts scheduling information from uploaded timetables",
-          "Developed",
-        ],
-        ["Administrative dashboard", "Analytics and event management", "Implemented"],
-        [
-          "Invite-only tutor recruitment",
-          "Controlled entry for new tutors",
-          "Implemented",
+          "Working",
         ],
         [
-          "Online payments for classes",
-          "Part of the first-phase scope",
-          "[TODO: confirm status]",
+          "Administrative analytics",
+          "Shows organisational analytics in the dashboard",
+          "Working",
         ],
+        ["Event management", "Manages events from the dashboard", "Working"],
+        ["Invite-only tutor recruitment", "Controls how new tutors enter", "Working"],
       ],
-      notes: ["Live for real users: [TODO: state which modules are live]."],
     },
     limits: [
       "The platform is in development. Several modules work; the whole is not finished.",
-      "Which modules are live is not stated here until confirmed.",
+      "No claim is made about how many people use it, or which modules are in daily use.",
       "No user counts, usage figures or outcomes are claimed.",
     ],
     openItems: [
-      "Which modules are live for real users",
+      "Technology stack",
+      "Whether each module is used by real users",
       "How extracted timetables are checked or corrected",
-      "Status of online payments and any attendance feature",
+      "Status of online payments",
+      "Whether every student receives an individual account",
       "Screenshots",
     ],
   },
   {
     slug: "computational-physics-and-machine-learning",
     role: "Student researcher",
-    period: "[TODO: add dates]",
+    period: "Alongside the B.Sc. Physics with Electronics",
     problem: [
       "A neural network gives an answer without a reason. Two questions follow from that. For a text classifier, which words did the prediction depend on? And for a physical system, can the law that governs it be built into training, so that a network solves a differential equation instead of only fitting data?",
       "Both are about trust. An answer is more useful when you can see why a model gave it, or when the model is forced to respect something you know to be true.",
     ],
     context: [
       "These are academic research and exploration projects alongside the B.Sc. Physics with Electronics at AFIT. They are described as work done and questions asked, not as findings.",
-      "Computational space physics is a further final-year research direction. No results from it are claimed.",
+      "The third strand is my final-year research in computational space physics. It is an ongoing research direction at the proposal and methodology stage, not a completed piece of research.",
     ],
     contribution: [
       "Developed a CNN-based text classification model as part of an academic research project.",
       "Applied Layer-wise Relevance Propagation to investigate how input features contribute to the model's predictions.",
       "Implemented a physics-informed neural network for second-order differential equations, using TensorFlow in Google Colab.",
       "Incorporated physical constraints into the training objective.",
+      "Developing a final-year research proposal in computational space physics. The methodology being specified covers the data and its duration, nowcasting and forecasting approaches, and the models to be used or developed.",
     ],
     diagram: {
       key: "research",
       title: "Two strands: explaining a classifier and training with physics",
       caption:
-        "Top: an input sentence goes through a CNN classifier to a prediction, and Layer-wise Relevance Propagation passes relevance back to the input to give a score for each word. Bottom: a second-order differential equation and its conditions define a loss; a neural network proposes a solution, automatic differentiation provides its derivatives, the loss measures how far the proposal is from satisfying the equation, and training updates the network to reduce it.",
+        "Top: an input sentence goes through a CNN classifier to a prediction, and Layer-wise Relevance Propagation passes relevance back to the input to give a score for each word. Bottom: a second-order differential equation and its conditions define a loss; a neural network proposes a solution, automatic differentiation provides its derivatives, the loss measures how far the proposal is from satisfying the equation, and training updates the network to reduce it. The space physics research is not shown because it has no results to diagram yet.",
     },
     decisions: [
       {
@@ -353,14 +361,20 @@ export const caseStudies: CaseStudy[] = [
         title: "Put the physics in the loss",
         reasoning: [
           "In a physics-informed neural network the governing law is part of the training objective. The network maps an input such as time to a candidate solution. Automatic differentiation gives its derivatives, and a second-order equation needs the second derivative. The loss then penalises how much the candidate violates the equation and its conditions.",
-          "Training therefore searches for a function that satisfies the physics, not one that only matches data points. [TODO: name the equations solved.]",
+          "Training therefore searches for a function that satisfies the physics, not one that only matches data points.",
         ],
       },
       {
         title: "Be strict about what counts as a result",
         reasoning: [
           "A network that lowers its loss has not necessarily found the right solution. The answer has to be compared with a known analytic or numerical solution before it counts as a result.",
-          "No result from either strand is claimed on this page. [TODO: state what the physics-informed network was checked against and how close it came, if you want to include a result.]",
+          "For that reason no result from any strand is claimed on this page, and the space physics work is described as a research direction and not as research that has been completed.",
+        ],
+      },
+      {
+        title: "Specify the method before running the model",
+        reasoning: [
+          "For the space physics proposal, the questions to settle first are what data is used and over what duration, how nowcasting and forecasting will be approached, and which models will be used or developed. Fixing those first keeps the later results honest, because they cannot be quietly adjusted to fit.",
         ],
       },
     ],
@@ -380,18 +394,25 @@ export const caseStudies: CaseStudy[] = [
           "Implementation for second-order differential equations",
           "None",
         ],
-        ["Computational space physics", "Final-year research direction", "None"],
+        [
+          "Computational space physics",
+          "Final-year research direction, at proposal and methodology stage",
+          "None",
+        ],
       ],
-      notes: ["All three are research exploration."],
+      notes: [
+        "All three are research exploration. The first two have working implementations; the third is a research direction that has not produced results yet.",
+      ],
     },
     limits: [
       "Exploration and ongoing study. No published or completed results are claimed.",
-      "The notebooks, datasets and comparisons that would support a result are not shown here.",
+      "The space physics work is a research direction, not completed research.",
+      "The datasets, notebooks and comparisons that would support a result are not shown here.",
     ],
     openItems: [
-      "Dates and context for each project",
-      "Dataset and framework used for the CNN",
-      "Which equations the PINN solved and how the solution was checked",
+      "CNN dataset and framework",
+      "PINN equation, boundary conditions and numerical validation",
+      "Whether to name your supervisor publicly",
       "Notebook links or write-ups",
     ],
   },

@@ -9,7 +9,7 @@ export const aboutBlocks: AboutBlock[] = [
     title: "Background",
     paragraphs: [
       "I study Physics with Electronics at AFIT, Kaduna, and expect to graduate in 2027. The degree is where I learned to model a system, state its assumptions and check the result against something real.",
-      "Alongside it I build software: a corporate website for Ramlad Global Technologies, AI engineering during an internship at SysServe, and an academic administration platform at Learning Hub Africa, where I also lead tutor management.",
+      "Alongside it I build software: a corporate website for Ramlad Global Technologies, AI engineering during an internship at SysServe, and an academic administration platform at Learning Hub Africa, where I also coordinate tutor management.",
     ],
   },
   {
@@ -55,11 +55,10 @@ export const aboutBlocks: AboutBlock[] = [
   },
   {
     id: "learning",
-    title: "How I learn and build",
+    title: "How I build",
     paragraphs: [
-      "I learn from the problem in front of me instead of collecting material in case it is useful later. Before I read or watch something I ask what I will be able to do differently afterwards. If I cannot answer, it waits.",
       "I build small, testable first versions and say plainly what each piece of work is: tested locally, a prototype, in development, or research. That habit is the reason this site labels every project with its status.",
-      "In my final year I am also working through physics from first principles with two coursemates, starting with classical mechanics, because I want the foundations to be solid and not only examinable.",
+      "I want to understand technology and physics from first principles, because tools change faster than the ideas underneath them. When I use a model, a framework or a database, I want to know what it is doing and where it can be trusted.",
     ],
   },
   {
@@ -67,7 +66,7 @@ export const aboutBlocks: AboutBlock[] = [
     title: "Where this is going",
     paragraphs: [
       "More of the same, deliberately: AI-enabled systems that solve real operational problems, research that is honest about what has and has not been shown, and organisations that grow around the work.",
-      "Longer term I expect to build ventures and lead teams. Education is one area I care about, and Learning Hub Africa is where I am learning how an institution runs day to day.",
+      "Longer term I expect to build ventures and lead teams, and to be more than a software developer. Coordinating tutors at Learning Hub Africa is giving me a close view of how an institution runs.",
     ],
   },
 ];

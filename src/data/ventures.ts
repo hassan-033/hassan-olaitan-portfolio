@@ -23,7 +23,10 @@ export const ventures: Venture[] = [
       { title: "Invite-only tutor recruitment", status: "in-development" },
     ],
     scopeNote:
-      "Modules are working inside a platform that is still in development. [TODO: mark any module that is live for real users.]",
-    todo: ["Which modules are live", "Stage of the wider venture vs the platform"],
+      "Modules work inside a platform that is still in development. No claim is made about real-world usage.",
+    todo: [
+      "Which modules are used by real users",
+      "Stage of the wider venture versus the platform",
+    ],
   },
 ];

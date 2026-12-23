@@ -11,8 +11,8 @@ export const site = {
   location: "Kaduna, Nigeria",
   contact: {
     email: "hassanolaitan033@gmail.com",
-    linkedin: "[TODO: add LinkedIn URL]",
-    github: "[TODO: add GitHub URL]",
+    linkedin: "https://www.linkedin.com/in/hassan-olaitan-bb4395337/",
+    github: "https://github.com/hassan-033",
   },
   dimensions: ["Science", "Engineering", "Entrepreneurship", "Leadership", "Legacy"],
   nav: [
