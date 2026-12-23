@@ -63,10 +63,9 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
-        title: "Evaluate synchronisation options before committing",
+        title: "Try synchronisation options experimentally",
         reasoning: [
-          "I explored Apache Airflow DAGs and Delta Sync logic for data synchronisation and evaluated them before settling on a more suitable approach. Both were experimental and are not part of the final implementation.",
-          "Trying them was cheap compared with building the system around the wrong one.",
+          "I explored Apache Airflow DAGs and Delta Sync logic for data synchronisation as experiments. Neither was included in the final implementation.",
         ],
       },
     ],
@@ -112,7 +111,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     openItems: [
       "Which other experimental components were not adopted",
-      "The approach chosen instead of Airflow and Delta Sync",
+      "What the final synchronisation approach was (not stated publicly)",
       "The exact Dify workflow structure and the benchmark categories",
       "Any benchmark results you are allowed to share",
     ],

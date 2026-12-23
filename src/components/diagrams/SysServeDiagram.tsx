@@ -82,7 +82,7 @@ export function SysServeDiagram({
         w={504}
         h={70}
         tone="dashed"
-        title="Data synchronisation: alternatives explored"
+        title="Data synchronisation: explored experimentally"
         lines={[
           "Apache Airflow DAGs and Delta Sync logic were explored experimentally",
           "and are not part of the final implementation",

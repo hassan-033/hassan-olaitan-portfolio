@@ -15,7 +15,7 @@ export const projects: Project[] = [
       "Developed and tested Qdrant collection and embedding-ingestion components, with Redis-based caching and session state.",
       "Built and tested REST API integration between the Python/Dify service layer and SysServe's existing Java-based Enterprise Asset Management (EAM) platform.",
       "Designed query workflows that hand numerical and financial calculations to SQL execution instead of relying on LLM-generated arithmetic.",
-      "Explored data synchronisation options, including Apache Airflow DAGs and Delta Sync logic, and evaluated them before settling on a more suitable approach.",
+      "Explored Apache Airflow DAGs and Delta Sync logic experimentally for data synchronisation. They were not included in the final implementation.",
     ],
     technologies: ["Python", "FastAPI", "SQL", "Dify", "Qdrant", "Redis"],
     featured: true,
@@ -25,8 +25,7 @@ export const projects: Project[] = [
       "SIWES internship at SysServe, March to August 2026, alongside an existing Java-based Enterprise Asset Management platform.",
     contribution:
       "Contributed to the AI layer: text-to-SQL workflows, retrieval components, embedding ingestion, caching and the REST integration.",
-    approach:
-      "A Dify-orchestrated workflow classifies the question, routes it to the right prompt and schema, generates SQL, and leaves arithmetic to the database.",
+    approach: "Dify-orchestrated text-to-SQL workflows with prompt and schema routing.",
     scopeNote:
       "Core components and integrations were developed and tested locally. The system was not deployed for regular operational use during the internship. Some experimental components were not adopted in the eventual implementation. Hassan contributed to this work as an intern; it was not a solo build.",
     statusDetail:

@@ -35,7 +35,7 @@ Source of the Phase 3 corrections: the review document Hassan supplied after Pha
 2. PINN: the equation, boundary conditions and numerical validation. CNN: dataset and framework.
 3. Ramlad: dates and the live URL (`ramladglobaltech.com` was considered but is not confirmed). Currently shown as "Freelance" with no link.
 4. FleetIQ: confirm the prototype has been run and tested in a browser (the review says it had not been when first shared); exact dates; whether it was later rebuilt; where any later AI-assisted development should be distinguished from his own implementation.
-5. SysServe: which other experimental components were not adopted, the approach chosen instead of Airflow and Delta Sync, and the actual Dify workflow structure.
+5. SysServe: which other experimental components were not adopted, what the final synchronisation approach was (not stated publicly), and the actual Dify workflow structure.
 6. Space physics: whether to name the supervisor publicly (not named anywhere now).
 7. Legacy: his own wording.
 8. Learning approach: if he wants a paragraph on how he learns, he should confirm the wording is current.

@@ -28,7 +28,7 @@ export const experience: ExperienceEntry[] = [
       "Implemented Python retrieval components: retrieval sidecar, user-intent registry and semantic query benchmark suite.",
       "Developed and tested Qdrant embedding ingestion, with Redis caching and session state.",
       "Built and tested REST API integration with SysServe's Java-based Enterprise Asset Management platform.",
-      "Evaluated data synchronisation options, including Apache Airflow DAGs and Delta Sync logic.",
+      "Explored Apache Airflow DAGs and Delta Sync logic experimentally for data synchronisation; they were not included in the final implementation.",
     ],
     scopeNote:
       "Core components were developed and tested locally. The system was not deployed for regular operational use during the internship.",
