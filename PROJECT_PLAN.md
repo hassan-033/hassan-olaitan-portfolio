@@ -41,8 +41,8 @@ Fonts are vendored files, not a dependency (see D3).
 
 1. Foundation and design system. **Done, approved.**
 2. Global layout, navigation, home page. **Done, approved.**
-3. About, work, case studies, experience. **Done, corrected after review; awaiting your approval.**
-4. Research, ventures, thinking.
+3. About, work, case studies, experience. **Done, accepted.**
+4. Research, ventures, thinking. **Done, awaiting your review.**
 5. Contact, responsive refinement, accessibility, SEO, performance, deployment.
 
 - **D10 Navigation without a menu button.** Six short links wrap under the name on small screens. No hamburger, no JavaScript needed to navigate. A small client component only marks the current page with `aria-current`.
@@ -59,6 +59,13 @@ Fonts are vendored files, not a dependency (see D3).
 - **D20 Evidence tables.** Each case study has one table that separates what is built, tested, deployed, simulated or only a concept. This is where SysServe's "tested locally, not deployed" and FleetIQ's "synthetic and simulated" are stated most precisely.
 - **D21 Home changes (only these).** Experience link in the navigation and footer; featured project titles link to their case studies; FleetIQ and Learning Hub cards now show their technologies; "Full experience" link target. Verified by diffing the home HTML against Phase 2.
 - **D22 Shared pieces.** `TimelineRow` (home and Experience), `PageHeader`, `DataTable`, `ProjectEntry`, `CaseStudyView`, `lib/content.ts` helpers.
+
+- **D23 One detail model per section, optional fields.** `ResearchItem` and `Venture` gained optional section fields (`overview`, `question`, `context`, `methodology`, `computational`, `contribution`, `statusNote`, `observations`, `limitations`, `future`, `resources` for research; `overview`, `problem`, `users`, `structure`, `contribution`, `exists`, `remaining`, `future` for ventures). Each is a `TextBlock` (paragraphs and/or points). A section renders only when it has content, so there are no empty headings.
+- **D24 Shared detail machinery.** `DetailSections` renders the sections, `OnThisPage` builds the in-page navigation from whatever sections exist, `lib/detail.ts` turns fields into sections, `EntryRow` is the index-page entry. Research and venture templates differ only in which fields they read.
+- **D25 Ventures reuse the existing status system.** FleetIQ is Prototype and Learning Hub Africa is In development. The proposed Idea, Exploration, Prototype, In development and Operating classification maps onto existing labels (Planned, Research, Prototype, In development, Completed), so nothing was added. `StatusKey` gained an optional `statuses` prop so the Ventures page can show the relevant subset; the default is unchanged.
+- **D26 Space physics is the lead research entry.** It is first in `research.ts`, shown under "Current focus", and its stage is Ongoing study. The other two stay Exploration. Only the stage definitions are shown for those two labels.
+- **D27 Thinking is an article system with an empty state.** `ThinkingPiece` now has topic, ISO date, body blocks (paragraph, heading, subheading, quote, list), optional reading-time override and related links. Reading time is computed from the body. `/thinking/[slug]` is generated from `src/data/thinking.ts`, which is empty, so no article routes exist yet. The six topic scopes in `thinking-topics.ts` are statements of what each topic covers, not opinions.
+- **D28 Canonical host unchanged.** New pages use relative canonical paths against the existing placeholder domain.
 
 ## Content verification
 
@@ -120,3 +127,13 @@ Seeded from Hassan's CV (HASSAN_ADETOLA_OLAITAN.pdf), plus the original brief fo
 - A scan of `src/` finds no `[TODO` text outside the placeholder helper, and no React, Vite, Recharts, Prisma or PostgreSQL references in project content.
 - Lint, type-check and production build: pass. Routes and links re-crawled; see the summary in the revision hand-off.
 - Not started: Phase 4.
+
+## Phase 4 verification
+
+- `npm run lint`, `npm run typecheck`, `npm run build`: pass. Prerendered: 3 research pages, 2 venture pages, plus `/research`, `/ventures`, `/thinking`. `/thinking/[slug]` generates nothing while the data file is empty.
+- All new routes return 200; `/research/nope`, `/ventures/nope`, `/thinking/nope` return 404 (`dynamicParams = false`). Zero broken internal links across new and existing pages; no duplicate ids; every `aria-labelledby` and in-page anchor resolves; one `h1` per page; no skipped heading levels.
+- The nine Phase 3 pages (home, About, Work, Experience, four case studies, design reference) were compared byte for byte against a build of the previous commit with scripts and asset hashes removed. All identical.
+- A temporary article fixture confirmed the article template, date, topic, reading time, quote and list rendering, `og:type=article`, the article route and the Thinking list. The fixture was removed before packaging.
+- No `[TODO` text and no founder, revenue, customer, stack or payment claims on any new page (the words appear only in negations such as "no customers" and "no claim is made about revenue").
+- `/contact` is still the Phase 5 placeholder.
+- Not done: visual, responsive and keyboard checks in a real browser; Lighthouse; Open Graph images; structured data; sitemap.

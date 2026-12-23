@@ -40,3 +40,21 @@ Source of the Phase 3 corrections: the review document Hassan supplied after Pha
 7. Legacy: his own wording.
 8. Learning approach: if he wants a paragraph on how he learns, he should confirm the wording is current.
 9. Education page text: confirm the "relevant academic foundations" list and the final-year research line.
+
+## Phase 4 content
+
+Sources: the CV, the Phase 3 corrections, the Phase 4 brief, and general descriptions of the methods (LRP, PINNs, nowcasting and forecasting). No dataset, equation, reference, result, technology stack, user number or revenue figure was added.
+
+Please confirm or edit:
+
+1. FleetIQ, "Intended users": decision-makers who oversee a fleet, and potential institutional partners. Taken from the demonstration audience in the Phase 3 case study.
+2. FleetIQ, "Possible future directions": three directions that follow from what does not exist yet (real data, real analysis, testing with institutions). Labelled "possible directions, not commitments". Replace with your own if they differ.
+3. FleetIQ, "What remains to be developed": backend and real data, real analysis in place of simulated insights, validation with intended users. These are the absences already stated in the case study.
+4. Learning Hub Africa overview: "an existing education initiative at AFIT" that "runs paid tutorial classes, held in person on campus". You are described as a contributor in two roles, not as its founder. Confirm the wording of the first sentence.
+5. Learning Hub Africa "Intended users": students, invited tutors, and administrators and the tutor-management team, inferred from the five modules.
+6. Research context and methodology paragraphs for LRP and PINNs describe the methods in general. They make no claim about your datasets, equations or findings.
+7. Space physics: the paragraph defining nowcasting and forecasting is a general definition. The exact research question, dataset, models and supervisor are deliberately absent.
+8. Thinking: the six topic scope lines in `src/data/thinking-topics.ts` describe what each topic covers. They are not positions you hold. Edit them freely.
+9. Ventures page intro: the sequence "problem, small first build, sustainability only if it holds" is my wording of the idea in the brief. Confirm it reflects how you think.
+
+Known follow-up (not changed, because the home page is protected): when the first essay is published, the home page "Thinking" section will show its date as the raw ISO string. Fixing it is a one-line change to use `formatDate`.

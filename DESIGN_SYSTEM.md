@@ -115,6 +115,18 @@ Homepage rhythm: white sections separated by hairlines (`Section rule`), one tin
 
 Diagram rules: white boxes with navy outlines for built parts; dashed slate outlines for anything synthetic, simulated, explored or unconfirmed; surface-tinted groups for boundaries. Shape (solid or dashed) carries the meaning, not colour. Text is 13 units in the viewBox and the frame never shrinks below `--container-diagram` (46rem); narrower screens scroll the diagram sideways.
 
+## Phase 4 components
+
+| Component | Purpose |
+| --- | --- |
+| `EntryRow` | Index entry for research and ventures: badge and title left; summary and short labelled answers right; `large` for the lead entry |
+| `DetailSections` | Renders detail-page sections in order, with `rule` separators and a tinted surface for the status section |
+| `OnThisPage` | In-page navigation built from the sections that exist |
+| `ResearchView`, `VentureView` | Detail templates. Missing sections are omitted, never shown empty |
+| `ThinkingList`, `ThinkingEmptyState`, `ArticleView` | Thinking index, empty state and reading template |
+
+Thinking pages use the same serif reading style as `Prose` at a 68ch measure. The empty state has no sample writing and no decorative placeholder; it states scope, format and where to read in the meantime.
+
 ## Status labels
 
 Short on cards, explained on detail pages (`meaning` in `src/lib/status.ts`).
