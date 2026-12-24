@@ -137,3 +137,12 @@ Seeded from Hassan's CV (HASSAN_ADETOLA_OLAITAN.pdf), plus the original brief fo
 - No `[TODO` text and no founder, revenue, customer, stack or payment claims on any new page (the words appear only in negations such as "no customers" and "no claim is made about revenue").
 - `/contact` is still the Phase 5 placeholder.
 - Not done: visual, responsive and keyboard checks in a real browser; Lighthouse; Open Graph images; structured data; sitemap.
+
+## Phase 4 revision
+
+- Applied the three review corrections (PINN heading, LRP context wording, neutral Ventures introduction).
+- Folded in the final-year proposal, the SIWES report and the CNN notebook; see `docs/CONTENT_VERIFICATION.md` for what changed and the conflicts to resolve.
+- `ResearchItem` gained one optional field, `questionHeading`, so a research page can name its question section accurately (Research questions, Research focus, Project focus). No other structure changed.
+- Phase 3 content changed only where the new documents or the text classification correction required it: the SysServe and combined research case studies, the research project entry, one line on the home vision grid, one phrase on About, and two labels in the research diagram and SysServe diagram. Design system, routes, components and the Thinking article system are unchanged.
+- Lint, type-check and production build pass; all 18 routes return 200 with zero broken links, no duplicate ids, no unresolved references and one `h1` per page; invalid slugs return 404.
+- Phase 5 not started.

@@ -7,15 +7,16 @@ export const caseStudies: CaseStudy[] = [
     period: "March 2026 to August 2026",
     problem: [
       "Structured fleet and maintenance data can answer most operational questions, but only for someone who can write the query. Natural-language access promises to remove that barrier. The difficulty is that real questions are not tidy. Some name a field directly, such as fuel cost last month. Others are semantic and imprecise, such as which vehicles are due for maintenance.",
-      "A language model asked to answer such questions directly will sometimes produce a confident number that is wrong. For cost and maintenance data, a wrong number is worse than no answer.",
+      "A language model asked to answer such questions directly will sometimes produce a confident number that is wrong. For cost and maintenance data, a wrong number is worse than no answer. An early prototype showed it: auditing it for hallucinations found the model fabricating totals when asked to sum maintenance costs across several job cards.",
     ],
     context: [
-      "The work was done during a SIWES internship at SysServe. SysServe already ran a Java-based Enterprise Asset Management (EAM) platform that holds the structured data. The AI layer was therefore designed as a separate Python and Dify service that talks to that platform over REST, not as a replacement for it.",
+      "The work was done during a SIWES internship in SysServe's Backend and AI Engineering department. SysServe already ran a Java-based Enterprise Asset Management (EAM) platform that holds the structured data. The AI layer was therefore designed as a separate Python and Dify service that talks to that platform over REST, not as a replacement for it.",
       "I contributed to the design and development as an intern. This was not a solo build, and this page describes my part of it.",
     ],
     contribution: [
       "Contributed to the design and development of the Fleet Intelligence Bridge, an AI-enabled architecture connecting natural-language requests to structured fleet and maintenance information.",
       "Developed Dify-orchestrated text-to-SQL workflows, including prompt and schema routing, and ran them locally.",
+      "Developed an intent classifier that routes queries and builds targeted SQL, and refactored the Python backend into a decoupled execution layer restricted to read-only queries.",
       "Implemented Python retrieval components: a retrieval sidecar, a user-intent registry and a semantic query benchmark suite for routing and evaluation.",
       "Worked on Qdrant embedding ingestion for semantic retrieval, and on Redis-based caching and session state.",
       "Built and tested the REST API integration between the Python and Dify layer and the Java-based EAM platform.",
@@ -25,13 +26,14 @@ export const caseStudies: CaseStudy[] = [
       key: "sysserve",
       title: "Fleet Intelligence Bridge: simplified component diagram",
       caption:
-        "A natural-language question goes to Dify workflows that route it to a prompt and schema and generate SQL. SQL execution against fleet and maintenance data does the arithmetic. A Python retrieval sidecar (intent registry, Qdrant, Redis) supports the workflows, and a semantic query benchmark evaluates query routing. A REST API connects the AI layer to the existing Java EAM platform. A dashed box marks synchronisation approaches that were explored experimentally and are not part of the final implementation. The diagram is simplified and shows relationships, not a deployment.",
+        "A natural-language question goes to Dify workflows that route it to a prompt and schema and generate SQL. Read-only SQL execution against fleet and maintenance data does the arithmetic. A Python retrieval sidecar (intent registry, Qdrant, Redis) supports the workflows, and a semantic query benchmark evaluates query routing. A REST API connects the AI layer to the existing Java EAM platform. A dashed box marks synchronisation approaches that were explored experimentally and are not part of the final implementation. The diagram is simplified and shows relationships, not a deployment.",
     },
     decisions: [
       {
         title: "Route the question before generating SQL",
         reasoning: [
           "The workflow uses prompt and schema routing, so the SQL generator works from a prompt and schema scoped to the kind of question being asked. Writing SQL against a narrow, relevant slice of the schema leaves less room to choose the wrong table.",
+          "The first prototype passed whole database columns into the model's context, which made responses slow and used up the allocated API token quota. An intent classifier that routes a query by what the user supplies, such as a plate number or a maintenance request identifier, lets the system build targeted SQL joins that fetch only the rows needed.",
           "It also makes failures easier to locate. A bad answer is either a routing error or a generation error, not a vague mixture of the two.",
         ],
       },
@@ -40,6 +42,7 @@ export const caseStudies: CaseStudy[] = [
         reasoning: [
           "Numerical and financial calculations are delegated to SQL execution. The model translates a question into a query. The database does the sums, averages and cost totals.",
           "This makes every number in an answer traceable to a query that can be inspected, which matters when the numbers are costs.",
+          "The generated SQL runs through a decoupled Python execution layer that accepts read-only SELECT queries only, so a query written by the model cannot modify the master database.",
         ],
       },
       {
@@ -65,7 +68,15 @@ export const caseStudies: CaseStudy[] = [
       {
         title: "Try synchronisation options experimentally",
         reasoning: [
-          "I explored Apache Airflow DAGs and Delta Sync logic for data synchronisation as experiments. Neither was included in the final implementation.",
+          "Re-sending a full set of records on a schedule to keep the AI's context current put heavy load on the production database. I built a Delta Sync pipeline in Apache Airflow that pulled only the records added or changed since the last extraction, and ran it locally.",
+          "It was an experimental component. Airflow DAGs and Delta Sync logic are not part of the final implementation.",
+        ],
+      },
+      {
+        title: "Keep large models out of the container build",
+        reasoning: [
+          "Baking multi-gigabyte embedding models into the Docker image caused a build hang that crashed the Docker daemon on the development machine. I changed the build to skip model downloads and fetch them at runtime into a persistent volume.",
+          "My SIWES report records the build time falling from a hang of about 2.5 hours to under 100 seconds after the change.",
         ],
       },
     ],
@@ -76,6 +87,8 @@ export const caseStudies: CaseStudy[] = [
       "Embedding ingestion for Qdrant collections, used for semantic retrieval.",
       "Redis for caching and session state.",
       "A REST integration layer between the AI service and the Java EAM platform.",
+      "A decoupled Python execution layer that runs generated SQL under a read-only (SELECT) restriction.",
+      "A Docker-based local development environment, with model downloads moved to runtime volumes.",
     ],
     evidence: {
       heading: "Developed, tested and deployed",
@@ -88,6 +101,8 @@ export const caseStudies: CaseStudy[] = [
           "Developed and run locally",
           "No",
         ],
+        ["Intent classifier", "Developed locally", "No"],
+        ["Read-only Python execution layer for generated SQL", "Developed locally", "No"],
         ["Retrieval sidecar and user-intent registry", "Developed locally", "No"],
         ["Semantic query benchmark suite", "Developed locally", "No"],
         ["Qdrant embedding ingestion", "Developed and tested locally", "No"],
@@ -114,6 +129,7 @@ export const caseStudies: CaseStudy[] = [
       "What the final synchronisation approach was (not stated publicly)",
       "The exact Dify workflow structure and the benchmark categories",
       "Any benchmark results you are allowed to share",
+      "The SIWES report says the AI layer was architected, tested and deployed; the confirmed status here is developed and tested locally, not deployed for regular use. Confirm which is right",
     ],
   },
   {
@@ -319,41 +335,40 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "computational-physics-and-machine-learning",
-    role: "Student researcher",
+    role: "Student; final-year researcher in computational space physics",
     period: "Alongside the B.Sc. Physics with Electronics",
     problem: [
-      "A neural network gives an answer without a reason. Two questions follow from that. For a text classifier, which words did the prediction depend on? And for a physical system, can the law that governs it be built into training, so that a network solves a differential equation instead of only fitting data?",
-      "Both are about trust. An answer is more useful when you can see why a model gave it, or when the model is forced to respect something you know to be true.",
+      "Neural-network predictions are not always readily interpretable. Two questions follow from that. For a text classifier, which words did a prediction depend on? And for a physical system, can the law that governs it be built into training, so that a network solves a differential equation instead of only fitting data?",
+      "Both are about trust. An answer is more useful when you can see why a model gave it, or when the model is forced to respect something you know to be true. The third strand, my final-year research, applies the same discipline to method: deciding how data, models and evaluation will work before reporting any result.",
     ],
     context: [
-      "These are academic research and exploration projects alongside the B.Sc. Physics with Electronics at AFIT. They are described as work done and questions asked, not as findings.",
-      "The third strand is my final-year research in computational space physics. It is an ongoing research direction at the proposal and methodology stage, not a completed piece of research.",
+      "Three pieces of work are described here, and they are not the same kind of thing. The final-year research proposal in computational space physics is my academic research project. The text classification project was a side project and my first experience of machine learning. The physics-informed neural network is an exploration in computational physics.",
+      "None of them is presented as a finding. Where a notebook produced measurements, they are reported as measurements from a single run.",
     ],
     contribution: [
-      "Developed a CNN-based text classification model as part of an academic research project.",
-      "Applied Layer-wise Relevance Propagation to investigate how input features contribute to the model's predictions.",
-      "Implemented a physics-informed neural network for second-order differential equations, using TensorFlow in Google Colab.",
-      "Incorporated physical constraints into the training objective.",
-      "Developing a final-year research proposal in computational space physics. The methodology being specified covers the data and its duration, nowcasting and forecasting approaches, and the models to be used or developed.",
+      "Wrote the final-year research proposal on detecting and forecasting ionospheric irregularities over the West African equatorial region, and revised it to specify the data period, the nowcasting and forecasting methods and the models, for supervisor review.",
+      "Built a multiscale convolutional text classifier for news topics with TensorFlow and Keras, and evaluated it on a held-out test set.",
+      "Set up Layer-wise Relevance Propagation with the iNNvestigate library as a first exploration of explaining a classifier.",
+      "Implemented a physics-informed neural network for second-order differential equations, using TensorFlow in Google Colab, and incorporated physical constraints into its training objective.",
     ],
     diagram: {
       key: "research",
-      title: "Two strands: explaining a classifier and training with physics",
+      title: "Method overview: explaining a classifier and training with physics",
       caption:
-        "Top: an input sentence goes through a CNN classifier to a prediction, and Layer-wise Relevance Propagation passes relevance back to the input to give a score for each word. Bottom: a second-order differential equation and its conditions define a loss; a neural network proposes a solution, automatic differentiation provides its derivatives, the loss measures how far the proposal is from satisfying the equation, and training updates the network to reduce it. The space physics research is not shown because it has no results to diagram yet.",
+        "Method overview, not a result. Top: an input sentence goes through a CNN classifier to a prediction, and Layer-wise Relevance Propagation passes relevance back to the input to give a score for each word. Bottom: a second-order differential equation and its conditions define a loss; a neural network proposes a solution, automatic differentiation provides its derivatives, the loss measures how far the proposal is from satisfying the equation, and training updates the network to reduce it. The space physics proposal is described on its research page and has no diagram here because it has no results to show.",
     },
     decisions: [
       {
         title: "Explain a prediction after the fact with LRP",
         reasoning: [
           "Layer-wise Relevance Propagation starts from a classifier's output and redistributes it backwards through the layers according to each unit's contribution. It ends with a relevance score for each input feature, which for text means each word or token.",
-          "It answers what a prediction depended on without changing the model, which makes it a way to inspect a classifier rather than to improve it.",
+          "It answers what a prediction depended on without changing the model, which makes it a way to inspect a classifier rather than to improve it. In the text classification notebook it is set up with iNNvestigate but not yet applied to the trained model.",
         ],
       },
       {
-        title: "Use a CNN as the model to explain",
+        title: "Use parallel convolutions for text",
         reasoning: [
-          "A convolutional network scans a sentence for local patterns. Its structure is simple enough that relevance can be traced back to words, which makes it a sensible first model for an explainability study.",
+          "The classifier runs convolutions with kernel sizes 3, 4 and 5 side by side, so that it can pick up patterns spanning three, four or five consecutive words, then pools and combines them. Its structure is simple enough that relevance could later be traced back to words.",
         ],
       },
       {
@@ -367,52 +382,57 @@ export const caseStudies: CaseStudy[] = [
         title: "Be strict about what counts as a result",
         reasoning: [
           "A network that lowers its loss has not necessarily found the right solution. The answer has to be compared with a known analytic or numerical solution before it counts as a result.",
-          "For that reason no result from any strand is claimed on this page, and the space physics work is described as a research direction and not as research that has been completed.",
+          "For that reason the only measurements reported on these pages are the text classifier's test scores, which come straight from the notebook output, and they are described as single runs.",
         ],
       },
       {
         title: "Specify the method before running the model",
         reasoning: [
-          "For the space physics proposal, the questions to settle first are what data is used and over what duration, how nowcasting and forecasting will be approached, and which models will be used or developed. Fixing those first keeps the later results honest, because they cannot be quietly adjusted to fit.",
+          "In the space physics proposal, the questions settled first are what data is used and over what period, how nowcasting and forecasting will be approached, and which models will be used or developed. The proposal also separates the data chronologically into training, validation and test periods and fits preprocessing on training data only, so that no information from the future reaches the model.",
+          "Fixing the method first keeps later results honest, because they cannot be quietly adjusted to fit.",
         ],
       },
     ],
     implementation: [
-      "Python text classification with a convolutional neural network.",
-      "Layer-wise Relevance Propagation applied to the trained classifier.",
-      "TensorFlow implementation of a physics-informed neural network, developed in Google Colab.",
-      "NumPy and Matplotlib for numerical work and plotting.",
+      "Text classification: Python, TensorFlow and Keras, with scikit-learn for splits and metrics, NLTK for stopwords and iNNvestigate for the LRP setup.",
+      "Physics-informed neural network: TensorFlow, developed in Google Colab, with NumPy and Matplotlib.",
+      "Space physics proposal: proposed Python workflow for GNSS data processing, Random Forest, XGBoost and LSTM models with persistence and ARIMA baselines, and a visualisation platform. This is proposed, not built.",
     ],
     evidence: {
       heading: "Status of each strand",
-      columns: ["Strand", "What exists", "Results claimed"],
+      columns: ["Strand", "What exists", "Results"],
       rows: [
-        ["Explainable text classification", "CNN classifier with LRP applied", "None"],
+        [
+          "Text classification (side project)",
+          "Trained and evaluated multiscale CNN; LRP set up with iNNvestigate",
+          "89.92% test accuracy for the second model on a held-out set of 24,000 articles, from a single notebook run. No LRP results.",
+        ],
         [
           "Physics-informed neural network",
           "Implementation for second-order differential equations",
-          "None",
+          "None reported",
         ],
         [
-          "Computational space physics",
-          "Final-year research direction, at proposal and methodology stage",
-          "None",
+          "Computational space physics (final-year research)",
+          "Revised proposal prepared for supervisor review",
+          "None. Proposal stage.",
         ],
       ],
       notes: [
-        "All three are research exploration. The first two have working implementations; the third is a research direction that has not produced results yet.",
+        "The text classification figure is a measurement from one run on one dataset and is not compared with published baselines.",
       ],
     },
     limits: [
-      "Exploration and ongoing study. No published or completed results are claimed.",
-      "The space physics work is a research direction, not completed research.",
-      "The datasets, notebooks and comparisons that would support a result are not shown here.",
+      "The space physics work is at proposal stage. It is not a completed forecasting system and has no results.",
+      "The text classifier's scores come from single notebook runs on one dataset. LRP has not been applied to the trained classifier.",
+      "No result is claimed for the physics-informed neural network.",
+      "The datasets, notebooks and comparisons that would support wider claims are not shown here.",
     ],
     openItems: [
-      "CNN dataset and framework",
       "PINN equation, boundary conditions and numerical validation",
       "Whether to name your supervisor publicly",
-      "Notebook links or write-ups",
+      "Outcome of the supervisor review of the proposal",
+      "Whether LRP was applied to the trained classifier elsewhere",
     ],
   },
 ];

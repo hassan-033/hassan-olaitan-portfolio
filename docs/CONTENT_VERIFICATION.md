@@ -58,3 +58,33 @@ Please confirm or edit:
 9. Ventures page intro: the sequence "problem, small first build, sustainability only if it holds" is my wording of the idea in the brief. Confirm it reflects how you think.
 
 Known follow-up (not changed, because the home page is protected): when the first essay is published, the home page "Thinking" section will show its date as the raw ISO string. Fixing it is a one-line change to use `formatDate`.
+
+## Phase 4 revision: new source documents
+
+Sources added: the revised final-year research proposal (PDF), the SIWES technical report (PDF) and the `cnn_lrp.ipynb` notebook.
+
+### Applied
+
+| Area | Change | Source |
+| --- | --- | --- |
+| Space physics | Page rebuilt from the proposal: title, six research questions, background, proposed data period, data sources, processing, nowcasting and forecasting design, proposed models and baselines, evaluation plan, limitations, eight-phase work plan, references. Stated as a proposal at supervisor review, with no results | Proposal |
+| Text classification | Reframed as a side project and first experience of machine learning, not an academic research project. Status changed from Research to Tested locally. Dataset, preprocessing, model design, split and test scores added | Your correction and notebook |
+| Text classification | Test results reported as measured: 89.83% accuracy for the first model and 89.92% for the second, on a 24,000-article held-out set, single runs | Notebook output |
+| PINN page | "Research question" renamed "Research focus" | Your correction |
+| LRP context | Now says predictions are "not always readily interpretable". Same fix in the combined case study | Your correction |
+| Ventures intro | Replaced the editorial sequence with a neutral description of the stage labels | Your correction |
+| Case study "Computational physics and machine learning" | Context rewritten so only the space physics proposal is described as academic research; PINN described as an exploration | Your correction and proposal |
+| SysServe case study | Added verified detail: prototype that fabricated totals, token-heavy first prototype, intent classifier, read-only execution layer, Delta Sync purpose, Docker build fix | SIWES report |
+| Home and About | Science line on the home vision grid no longer says "explainable machine learning research"; About says "my work on" physics-informed networks instead of "my research on" | Your correction |
+
+### Conflicts and judgement calls to resolve
+
+1. **LRP in the notebook.** The only LRP cell uses placeholder data (random inputs and a small dense model, with a comment saying to replace them). It is not applied to the trained CNN. Pages therefore say LRP was set up with iNNvestigate and not yet applied to the trained classifier. Your CV says LRP was applied; if it was run on the trained model elsewhere, send that notebook and the pages can say so.
+2. **Deployment.** The SIWES report says the AI layer was architected, tested and deployed, and the abstract says a pipeline was successfully deployed. The confirmed status on the site remains developed and tested locally, not deployed for regular operational use. Please confirm which is accurate; the site will follow your answer.
+3. **Delta Sync.** The report presents the Airflow Delta Sync pipeline as implemented and run. The site says it was built and run locally as an experimental component and is not part of the final implementation, which matches your earlier correction.
+4. **Role title.** The report calls the role Software Engineering Intern (Backend/ML) in the Backend and AI Engineering department. The Experience page uses the CV title, AI Engineering Intern (SIWES).
+5. **Supervisor.** The proposal names a proposed supervisor. The site says "my supervisor" and does not name them.
+6. **Dataset name.** The notebook does not name its dataset. It matches a well-known public four-class news dataset, but the pages describe it only as a four-class news dataset.
+7. **Employer detail.** Internal table and variable names, product names, model names and record counts from the report are deliberately left out. Only the Docker build times from the report are quoted, attributed to it.
+8. **Space physics wording.** "Revised proposal prepared for supervisor review" follows the proposal's cover page. The page does not say it has been approved or accepted.
+9. **Experience page.** The skills list still includes Layer-wise Relevance Propagation, from the CV. Keep it only if you are comfortable with "explored" level.

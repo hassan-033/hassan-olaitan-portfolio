@@ -66,6 +66,8 @@ export interface ResearchItem {
 
   // Detail-page sections. Each is rendered only if present and non-empty.
   overview?: TextBlock;
+  /** Heading for the `question` section. Defaults to "Research question". */
+  questionHeading?: string;
   question?: TextBlock;
   context?: TextBlock;
   methodology?: TextBlock;

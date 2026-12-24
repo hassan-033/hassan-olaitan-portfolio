@@ -11,7 +11,7 @@ export function ResearchDiagram({
   return (
     <DiagramFrame id={id} title={title} description={description} viewBox="0 0 720 350">
       <Label x={16} y={22}>
-        Explainable text classification
+        Text classification and LRP: method overview
       </Label>
       <Node x={16} y={36} w={100} h={74} title="Text" lines={["Input sentence"]} />
       <Node

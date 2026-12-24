@@ -26,7 +26,11 @@ export function SysServeDiagram({
         w={220}
         h={140}
         title="Dify workflows"
-        lines={["Prompt and schema routing", "Text-to-SQL generation"]}
+        lines={[
+          "Intent classification",
+          "Prompt and schema routing",
+          "Text-to-SQL generation",
+        ]}
       />
       <Arrow id={id} points="420,90 480,90" />
       <Node
@@ -35,7 +39,7 @@ export function SysServeDiagram({
         w={224}
         h={84}
         title="SQL execution"
-        lines={["Fleet and maintenance data", "Arithmetic runs in SQL"]}
+        lines={["Fleet and maintenance data", "Read-only; arithmetic in SQL"]}
       />
 
       <Node

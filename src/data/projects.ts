@@ -137,27 +137,28 @@ export const projects: Project[] = [
     category: "Research and scientific computing",
     status: "research",
     summary:
-      "Explorations in trustworthy machine learning and scientific computing: explaining a text classifier with Layer-wise Relevance Propagation, building physical law into a neural network, and a final-year research direction in computational space physics.",
+      "Final-year research in computational space physics, a text classification side project, and a physics-informed neural network: work on making machine learning more trustworthy and on forecasting from physical data.",
     highlights: [
-      "Developed a CNN-based text classifier as part of an academic research project.",
-      "Applied Layer-wise Relevance Propagation to examine how input features contribute to predictions.",
+      "Wrote the final-year research proposal on detection and short-term prediction of ionospheric irregularities over the West African equatorial region.",
+      "Built a CNN text classifier as a side project, my first experience of machine learning.",
+      "Set up Layer-wise Relevance Propagation with the iNNvestigate library.",
       "Implemented a physics-informed neural network for second-order differential equations in TensorFlow.",
       "Incorporated physical constraints into the training objective.",
     ],
     technologies: ["Python", "TensorFlow", "Google Colab", "NumPy", "Matplotlib"],
     featured: false,
     problem:
-      "Neural networks give answers without reasons. Which words drive a text classifier's decision, and can physical law be built into training so a network solves a differential equation?",
+      "Neural-network predictions are not always readily interpretable. Which words drive a text classifier, can physical law be built into training, and how should a forecasting study specify its data and method before running any model?",
     context:
-      "Academic research and exploration alongside the B.Sc. Physics with Electronics at AFIT, including final-year research in computational space physics.",
+      "Final-year academic research in computational space physics at AFIT, plus a text classification side project (my first experience of machine learning) and a physics-informed network exploration.",
     contribution:
-      "Developed a CNN text classifier and applied LRP to it; implemented a physics-informed neural network in TensorFlow.",
+      "Wrote the final-year research proposal, built and evaluated a CNN text classifier, set up LRP, and implemented a physics-informed neural network in TensorFlow.",
     approach:
-      "One strand explains a trained model after the fact (LRP). The other puts physics inside the training objective (PINN).",
+      "A proposal that fixes data, models and evaluation before any result, a classifier evaluated on a held-out test set, and physics placed inside a network's training objective.",
     scopeNote:
-      "Research exploration. No published or completed results are claimed. Computational space physics is an ongoing final-year research direction at the proposal stage, not completed research.",
+      "The space physics work is a final-year research proposal and has no results. The text classifier's scores are single notebook runs on one dataset. No result is claimed for the physics-informed network.",
     statusDetail:
-      "Research: exploration and ongoing study. Described as work done and questions asked, not as findings.",
+      "Research: a final-year proposal and explorations. Described as work done and questions asked, not as findings.",
     todo: [
       "Results, write-ups or notebook links",
       "PINN equation, conditions and validation",

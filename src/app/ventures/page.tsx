@@ -21,10 +21,10 @@ export default function VenturesPage() {
         title="Ventures"
         intro={
           <p>
-            A venture starts with a problem someone actually has. The first build should
-            be small enough to test the idea, and only if it holds does it make sense to
-            build something that can sustain itself. Both initiatives here are early in
-            that sequence, and each is labelled with its real stage.
+            Products and initiatives I have built or contribute to, each shown at its
+            current stage. The stage labels describe how far each has progressed, from a
+            prototype to a platform in development, and each page lists only what
+            currently exists.
           </p>
         }
       />

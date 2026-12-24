@@ -10,7 +10,8 @@ export const vision = {
   dimensions: [
     {
       name: "Science",
-      evidence: "Computational physics and explainable machine learning research.",
+      evidence:
+        "Final-year research in computational space physics, and physics-informed machine learning.",
     },
     {
       name: "Engineering",

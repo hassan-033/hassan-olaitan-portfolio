@@ -30,7 +30,7 @@ export const aboutBlocks: AboutBlock[] = [
       {
         title: "Physics",
         paragraphs: [
-          "Physics trains a specific habit: write down what you assume, find what is conserved or constrained, and distrust any result you cannot check. My research on physics-informed neural networks puts that habit inside a model, by making the physical law part of what the network is trained to satisfy.",
+          "Physics trains a specific habit: write down what you assume, find what is conserved or constrained, and distrust any result you cannot check. My work on physics-informed neural networks puts that habit inside a model, by making the physical law part of what the network is trained to satisfy.",
         ],
       },
       {

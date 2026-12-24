@@ -21,7 +21,7 @@ export function ResearchView({ item }: { item: ResearchItem }) {
 
   const blocks = present([
     textSection("overview", "Overview", item.overview ?? { paragraphs: [item.summary] }),
-    textSection("question", "Research question", item.question),
+    textSection("question", item.questionHeading ?? "Research question", item.question),
     textSection("context", "Scientific context", item.context),
     textSection("methodology", "Methodology", item.methodology),
     textSection("computational", "Computational approach", item.computational),

@@ -12,7 +12,7 @@ import { RESEARCH_STAGE } from "@/lib/research";
 export const metadata: Metadata = {
   title: "Research",
   description:
-    "Research by Hassan Olaitan in computational physics and machine learning: computational space physics, explainable text classification with LRP, and physics-informed neural networks. No results are claimed beyond what exists.",
+    "Research by Hassan Olaitan in computational physics and machine learning: a final-year proposal in computational space physics, a text classification side project, and physics-informed neural networks. No results are claimed beyond what is shown.",
   alternates: { canonical: "/research" },
 };
 
@@ -63,12 +63,12 @@ export default function ResearchPage() {
               useful as they are trustworthy.
             </p>
             <p>
-              The two implemented strands sit at opposite ends of that idea. Layer-wise
-              Relevance Propagation inspects a trained classifier after the fact. A
-              physics-informed network builds the law into training. The space physics
-              proposal applies the same discipline to method: decide the data, the
-              nowcasting and forecasting approaches and the models before reporting
-              anything.
+              Two explorations sit at opposite ends of that idea. Explainability methods
+              such as Layer-wise Relevance Propagation inspect a trained classifier after
+              the fact, and a physics-informed network builds the law into training. The
+              space physics proposal applies the same discipline to method: decide the
+              data, the nowcasting and forecasting approaches and the models before
+              reporting anything.
             </p>
           </Prose>
         </SectionSplit>
