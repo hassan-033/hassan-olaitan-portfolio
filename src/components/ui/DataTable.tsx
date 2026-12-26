@@ -7,8 +7,13 @@ interface DataTableProps {
 /** Plain, accessible table. Scrolls inside its own container on narrow screens. */
 export function DataTable({ caption, columns, rows }: DataTableProps) {
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full min-w-narrow border-collapse text-left text-small">
+    <div
+      role="region"
+      aria-label={`${caption} (scrollable)`}
+      tabIndex={0}
+      className="overflow-x-auto"
+    >
+      <table className="w-full border-collapse text-left text-small">
         <caption className="sr-only">{caption}</caption>
         <thead>
           <tr>

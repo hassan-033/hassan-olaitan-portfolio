@@ -60,7 +60,10 @@ export function ProjectEntry({ project, href }: ProjectEntryProps) {
         </dl>
         {href ? (
           <div className="mt-6">
-            <ArrowLink href={href}>Read the case study</ArrowLink>
+            <ArrowLink href={href}>
+              Read the case study
+              <span className="sr-only">: {project.title}</span>
+            </ArrowLink>
           </div>
         ) : (
           <p className="mt-6 text-small text-slate-strong">No case study yet.</p>

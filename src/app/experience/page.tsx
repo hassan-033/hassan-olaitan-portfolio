@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Section } from "@/components/ui/Section";
@@ -8,12 +9,12 @@ import { education, experience } from "@/data/experience";
 import { skills } from "@/data/skills";
 import { caseStudyHref } from "@/lib/content";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Experience",
   description:
     "Professional experience of Hassan Olaitan: AI engineering internship at SysServe, Learning Hub Africa, freelance web development, and education at AFIT.",
-  alternates: { canonical: "/experience" },
-};
+  path: "/experience",
+});
 
 export default function ExperiencePage() {
   return (

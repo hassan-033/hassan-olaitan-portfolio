@@ -1,20 +1,24 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { aboutJsonLd } from "@/lib/structured-data";
+import { pageMetadata } from "@/lib/metadata";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Prose } from "@/components/ui/Prose";
 import { Section } from "@/components/ui/Section";
 import { SectionSplit } from "@/components/ui/SectionSplit";
 import { aboutBlocks, aboutIntro } from "@/data/about";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About",
   description:
     "Background, interests and approach: a final-year Physics with Electronics student who builds AI-enabled software and studies explainable and physics-informed machine learning.",
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={aboutJsonLd()} />
       <PageHeader title="About" intro={<p>{aboutIntro}</p>} />
       {aboutBlocks.map((block) => (
         <Section key={block.id} labelledBy={block.id} rule>

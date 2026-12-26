@@ -22,7 +22,7 @@ Recruiters and engineering managers (experience and technical work), founders an
 
 Runtime: `next`, `react`, `react-dom`.
 Dev: `typescript` (strict), `@types/node`, `@types/react`, `@types/react-dom`, `tailwindcss` and `@tailwindcss/postcss` (tokens and utilities), `eslint` and `eslint-config-next` (lint), `prettier` (formatting).
-Added in Phase 2: `motion` (page transitions only so far, loaded with `LazyMotion`, off when `prefers-reduced-motion` is set) and `lucide-react` (arrow icons).
+`lucide-react` (arrow icons). `motion` was used for the page fade in Phases 2 to 4 and removed in Phase 5 after measuring about 33 KB gzip for a 200 ms effect; the fade now uses the Web Animations API.
 Fonts are vendored files, not a dependency (see D3).
 
 ## Decisions
@@ -42,8 +42,8 @@ Fonts are vendored files, not a dependency (see D3).
 1. Foundation and design system. **Done, approved.**
 2. Global layout, navigation, home page. **Done, approved.**
 3. About, work, case studies, experience. **Done, accepted.**
-4. Research, ventures, thinking. **Done, awaiting your review.**
-5. Contact, responsive refinement, accessibility, SEO, performance, deployment.
+4. Research, ventures, thinking. **Done, accepted (revised).**
+5. Contact, SEO, accessibility, performance, launch readiness. **Done; see `PHASE5_COMPLETION_REPORT.md`.**
 
 - **D10 Navigation without a menu button.** Six short links wrap under the name on small screens. No hamburger, no JavaScript needed to navigate. A small client component only marks the current page with `aria-current`.
 - **D11 Stub pages.** `/about`, `/work`, `/research`, `/ventures`, `/thinking`, `/contact` exist as noindex placeholders so no link is broken. Each says which phase builds it. `ProjectCard` has an optional `href` that stays unset until the detail routes exist in Phase 3.
@@ -146,3 +146,15 @@ Seeded from Hassan's CV (HASSAN_ADETOLA_OLAITAN.pdf), plus the original brief fo
 - Phase 3 content changed only where the new documents or the text classification correction required it: the SysServe and combined research case studies, the research project entry, one line on the home vision grid, one phrase on About, and two labels in the research diagram and SysServe diagram. Design system, routes, components and the Thinking article system are unchanged.
 - Lint, type-check and production build pass; all 18 routes return 200 with zero broken links, no duplicate ids, no unresolved references and one `h1` per page; invalid slugs return 404.
 - Phase 5 not started.
+
+## Phase 5
+
+- **D29 No domain is assumed.** `src/lib/site-url.ts` resolves the origin from `NEXT_PUBLIC_SITE_URL`, then Vercel's `VERCEL_PROJECT_PRODUCTION_URL`. Without either, canonicals are relative, the sitemap is empty, JSON-LD omits URLs and the build warns.
+- **D30 One metadata helper** (`pageMetadata`) for every page.
+- **D31 Open Graph images** come from one generator (`src/lib/og.tsx`), one image per indexable page.
+- **D32 Thinking is `noindex` and out of the sitemap while it has no articles**, and becomes indexable automatically.
+- **D33 `/design-system` returns 404 in production builds.**
+- **D34 `motion` removed.** Page fade rewritten with the Web Animations API; behaviour tested (first load, client navigation, reduced motion, no JavaScript).
+- **D35 Contact is a page with a mailto link, not a form.** No submission backend exists.
+- **D36 Structured data** is limited to facts visible on the site.
+- Full details, verification and Lighthouse results: `PHASE5_AUDIT.md` and `PHASE5_COMPLETION_REPORT.md`.

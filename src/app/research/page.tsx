@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { EntryRow } from "@/components/ui/EntryRow";
 import { Prose } from "@/components/ui/Prose";
@@ -9,12 +10,12 @@ import { research } from "@/data/research";
 import type { ResearchItem } from "@/data/types";
 import { RESEARCH_STAGE } from "@/lib/research";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Research",
   description:
     "Research by Hassan Olaitan in computational physics and machine learning: a final-year proposal in computational space physics, a text classification side project, and physics-informed neural networks. No results are claimed beyond what is shown.",
-  alternates: { canonical: "/research" },
-};
+  path: "/research",
+});
 
 function entryProps(item: ResearchItem) {
   const stage = RESEARCH_STAGE[item.stage];

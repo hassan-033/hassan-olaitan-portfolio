@@ -52,6 +52,10 @@
     outline: var(--focus-ring-width) solid var(--focus-ring);
     outline-offset: var(--focus-ring-offset);
   }
+  /* The skip link moves focus to <main>; it is a target, not a control, so it gets no ring. */
+  main:focus {
+    outline: none;
+  }
   [data-tone="navy"] :focus-visible {
     outline-color: var(--focus-ring-on-navy);
   }

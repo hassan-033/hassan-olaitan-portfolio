@@ -127,6 +127,13 @@ Diagram rules: white boxes with navy outlines for built parts; dashed slate outl
 
 Thinking pages use the same serif reading style as `Prose` at a 68ch measure. The empty state has no sample writing and no decorative placeholder; it states scope, format and where to read in the meantime.
 
+## Phase 5 additions
+
+- **Open Graph card** (`src/lib/og.tsx`): 1200 by 630, white ground, navy Newsreader title, slate Inter text, one short amber rule, a small teal marker beside the name, slate hairline footer. No gradients or imagery. Colours come from `src/lib/brand.ts`, which `npm run contrast` checks against the tokens.
+- **Scrollable regions**: diagrams and tables are named regions (`role="region"`, `aria-label`, `tabindex="0"`), so keyboard users can scroll them.
+- **Target size**: navigation, footer and in-page links are padded to at least 24 px tall (WCAG 2.2, 2.5.8).
+- **Main**: receives focus from the skip link and shows no ring; it is a target, not a control.
+
 ## Status labels
 
 Short on cards, explained on detail pages (`meaning` in `src/lib/status.ts`).

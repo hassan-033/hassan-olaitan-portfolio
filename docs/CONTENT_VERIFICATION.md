@@ -88,3 +88,9 @@ Sources added: the revised final-year research proposal (PDF), the SIWES technic
 7. **Employer detail.** Internal table and variable names, product names, model names and record counts from the report are deliberately left out. Only the Docker build times from the report are quoted, attributed to it.
 8. **Space physics wording.** "Revised proposal prepared for supervisor review" follows the proposal's cover page. The page does not say it has been approved or accepted.
 9. **Experience page.** The skills list still includes Layer-wise Relevance Propagation, from the CV. Keep it only if you are comfortable with "explored" level.
+
+## Phase 5 content
+
+- Contact page copy (four routes, "Starting the conversation") was written for this phase from verified site content. The researcher route refers to the final-year ionospheric proposal, not to completed work. Please read it once.
+- Structured data uses only visible facts: name, description, Kaduna (Nigeria), email, LinkedIn and GitHub, and six areas of work (artificial intelligence, text-to-SQL, software engineering, backend development, computational physics, machine learning). Remove any you do not want machines to associate with your name, in `src/lib/structured-data.ts`.
+- The LinkedIn URL and the five research reference links could not be opened from the build environment; only GitHub was confirmed reachable. Please click each one.

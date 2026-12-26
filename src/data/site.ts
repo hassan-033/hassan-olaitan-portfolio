@@ -6,8 +6,6 @@ export const site = {
   description:
     "Engineer, researcher, builder and entrepreneur working on AI systems, software and computational science.",
   themeColor: "#ffffff",
-  /** TODO: set the production URL before launch (used for metadata, sitemap, Open Graph). */
-  url: "https://example.com",
   location: "Kaduna, Nigeria",
   contact: {
     email: "hassanolaitan033@gmail.com",

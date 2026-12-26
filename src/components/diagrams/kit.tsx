@@ -13,7 +13,12 @@ interface FrameProps {
 
 export function DiagramFrame({ id, title, description, viewBox, children }: FrameProps) {
   return (
-    <div className="overflow-x-auto border border-line bg-white">
+    <div
+      role="region"
+      aria-label={`${title} (scrollable)`}
+      tabIndex={0}
+      className="overflow-x-auto border border-line bg-white"
+    >
       <svg
         role="img"
         aria-labelledby={`${id}-title ${id}-desc`}

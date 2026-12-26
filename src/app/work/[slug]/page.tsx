@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { notFound } from "next/navigation";
 import { CaseStudyView } from "@/components/projects/CaseStudyView";
 import { caseStudies } from "@/data/case-studies";
@@ -18,11 +19,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
-  return {
+  return pageMetadata({
     title: `${project.title}: case study`,
     description: project.summary,
-    alternates: { canonical: `/work/${slug}` },
-  };
+    path: `/work/${slug}`,
+  });
 }
 
 export default async function CaseStudyPage({ params }: PageProps) {

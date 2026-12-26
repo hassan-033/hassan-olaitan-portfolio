@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { EntryRow } from "@/components/ui/EntryRow";
 import { Section } from "@/components/ui/Section";
@@ -7,12 +8,12 @@ import { StatusBadge } from "@/components/ui/StatusBadge";
 import { StatusKey } from "@/components/ui/StatusKey";
 import { ventures } from "@/data/ventures";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Ventures",
   description:
     "Initiatives by Hassan Olaitan: FleetIQ, an institutional fleet intelligence prototype, and Learning Hub Africa, an education platform in development. Each is shown at its real stage.",
-  alternates: { canonical: "/ventures" },
-};
+  path: "/ventures",
+});
 
 export default function VenturesPage() {
   return (

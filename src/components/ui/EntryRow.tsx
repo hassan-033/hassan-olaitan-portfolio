@@ -50,7 +50,10 @@ export function EntryRow({
           </dl>
         ) : null}
         <div className="mt-6">
-          <ArrowLink href={href}>{linkLabel}</ArrowLink>
+          <ArrowLink href={href}>
+            {linkLabel}
+            <span className="sr-only">: {title}</span>
+          </ArrowLink>
         </div>
       </div>
     </article>

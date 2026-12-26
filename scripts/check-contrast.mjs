@@ -9,9 +9,9 @@ const color = (name) => {
   return m[1];
 };
 const lum = (hex) => {
-  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) =>
-    v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4,
-  );
+  const c = [1, 3, 5]
+    .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
   return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 };
 const ratio = (a, b) => {
@@ -38,12 +38,31 @@ const pairs = [
   ["amber", "navy", 3, "amber focus ring on navy"],
 ];
 
+// brand.ts mirrors the tokens for Open Graph images and must not drift.
+const brandSrc = readFileSync(new URL("../src/lib/brand.ts", import.meta.url), "utf8");
+const brandChecks = [
+  ["white", "white"],
+  ["navy", "navy"],
+  ["slate", "slate"],
+  ["slateStrong", "slate-strong"],
+  ["teal", "teal"],
+  ["amber", "amber"],
+  ["rule", "on-navy-muted"],
+];
 let failed = false;
+for (const [key, token] of brandChecks) {
+  const m = brandSrc.match(new RegExp(`${key}:\\s*"(#[0-9a-fA-F]{6})"`));
+  const ok = m && m[1].toLowerCase() === color(token).toLowerCase();
+  if (!ok) failed = true;
+  console.log(`${ok ? "PASS" : "FAIL"}  brand.${key} matches --color-${token}`);
+}
 for (const [fg, bg, min, use] of pairs) {
   const r = ratio(color(fg), color(bg));
   const ok = r >= min;
   if (!ok) failed = true;
-  console.log(`${ok ? "PASS" : "FAIL"}  ${r.toFixed(2).padStart(5)}:1 (min ${min})  ${fg} on ${bg}  ${use}`);
+  console.log(
+    `${ok ? "PASS" : "FAIL"}  ${r.toFixed(2).padStart(5)}:1 (min ${min})  ${fg} on ${bg}  ${use}`,
+  );
 }
 // Documented non-pairings: these are intentionally never used for text.
 for (const [fg, bg, note] of [
@@ -51,6 +70,8 @@ for (const [fg, bg, note] of [
   ["amber", "white", "any text (decorative rules only)"],
   ["slate", "navy", "any text (use on-navy-muted)"],
 ]) {
-  console.log(`NOTE  ${ratio(color(fg), color(bg)).toFixed(2).padStart(5)}:1  ${fg} on ${bg} is not used for ${note}`);
+  console.log(
+    `NOTE  ${ratio(color(fg), color(bg)).toFixed(2).padStart(5)}:1  ${fg} on ${bg} is not used for ${note}`,
+  );
 }
 process.exit(failed ? 1 : 0);

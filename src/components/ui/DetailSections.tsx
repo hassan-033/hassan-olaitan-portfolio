@@ -56,7 +56,10 @@ export function OnThisPage({ items }: { items: Array<{ id: string; title: string
       <ul className="flex flex-wrap gap-x-5 gap-y-2 text-small">
         {items.map((t) => (
           <li key={t.id}>
-            <a href={`#${t.id}`} className="text-teal-text underline hover:text-navy">
+            <a
+              href={`#${t.id}`}
+              className="inline-block py-1 text-teal-text underline hover:text-navy"
+            >
               {t.title}
             </a>
           </li>

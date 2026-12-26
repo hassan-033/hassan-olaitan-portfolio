@@ -60,7 +60,10 @@ export function CaseStudyView({ project, study, others }: Props) {
           <ul className="flex flex-wrap gap-x-5 gap-y-2 text-small">
             {TOC.map((t) => (
               <li key={t.id}>
-                <a href={`#${t.id}`} className="text-teal-text underline hover:text-navy">
+                <a
+                  href={`#${t.id}`}
+                  className="inline-block py-1 text-teal-text underline hover:text-navy"
+                >
                   {t.label}
                 </a>
               </li>

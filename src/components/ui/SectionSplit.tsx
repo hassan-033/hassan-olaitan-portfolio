@@ -20,13 +20,13 @@ export function SectionSplit({
 }: SectionSplitProps) {
   return (
     <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
-      <div className="lg:col-span-4">
+      <div className="min-w-0 lg:col-span-4">
         <h2 id={id} className={titleClassName}>
           {title}
         </h2>
         {intro ? <div className="mt-4 text-slate-strong">{intro}</div> : null}
       </div>
-      <div className="lg:col-span-8">{children}</div>
+      <div className="min-w-0 lg:col-span-8">{children}</div>
     </div>
   );
 }

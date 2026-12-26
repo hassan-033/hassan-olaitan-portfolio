@@ -21,7 +21,7 @@ export function NavLinks({ items }: NavLinksProps) {
               href={item.href}
               aria-current={current ? "page" : undefined}
               className={cn(
-                "text-small font-medium underline-offset-8 transition-colors duration-(--duration-base) ease-standard hover:text-navy",
+                "inline-block py-1 text-small font-medium underline-offset-8 transition-colors duration-(--duration-base) ease-standard hover:text-navy",
                 current
                   ? "text-navy underline decoration-teal decoration-2"
                   : "text-slate-strong",

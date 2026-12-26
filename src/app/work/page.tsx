@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { ProjectEntry } from "@/components/projects/ProjectEntry";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Section } from "@/components/ui/Section";
@@ -7,12 +8,12 @@ import { StatusKey } from "@/components/ui/StatusKey";
 import { projects } from "@/data/projects";
 import { caseStudyHref } from "@/lib/content";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Work",
   description:
     "Technical projects and professional work by Hassan Olaitan: AI engineering, fleet intelligence, education technology and research. Each project shows its real status.",
-  alternates: { canonical: "/work" },
-};
+  path: "/work",
+});
 
 export default function WorkPage() {
   return (

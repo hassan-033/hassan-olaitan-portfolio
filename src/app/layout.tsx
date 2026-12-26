@@ -4,6 +4,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { SkipLink } from "@/components/ui/SkipLink";
 import { site } from "@/data/site";
+import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 // Self-hosted variable fonts, latin subset only (see PROJECT_PLAN.md, decision D3).
@@ -41,8 +42,10 @@ const inter = localFont({
   display: "swap",
 });
 
+const siteUrl = getSiteUrl();
+
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: siteUrl ? new URL(siteUrl) : undefined,
   title: {
     default: `${site.name}: engineer, researcher, builder, entrepreneur`,
     template: `%s | ${site.name}`,

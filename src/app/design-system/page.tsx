@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Prose } from "@/components/ui/Prose";
@@ -8,7 +9,7 @@ import { StatusKey } from "@/components/ui/StatusKey";
 import { projects } from "@/data/projects";
 import { STATUS } from "@/lib/status";
 
-// Temporary review page for Phase 1. Remove (or keep behind noindex) before launch.
+// Internal reference for the design system. It returns 404 in production builds.
 export const metadata: Metadata = {
   title: "Design system reference",
   robots: { index: false, follow: false },
@@ -57,6 +58,8 @@ const TYPE_SCALE = [
 ] as const;
 
 export default function DesignSystemPage() {
+  // Internal review page: available in development, not in production builds.
+  if (process.env.NODE_ENV === "production") notFound();
   return (
     <>
       <Section labelledBy="ds-title">
