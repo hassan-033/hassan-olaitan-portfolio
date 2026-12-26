@@ -11,7 +11,7 @@ import { aboutBlocks, aboutIntro } from "@/data/about";
 export const metadata: Metadata = pageMetadata({
   title: "About",
   description:
-    "Background, interests and approach: a final-year Physics with Electronics student who builds AI-enabled software and studies explainable and physics-informed machine learning.",
+    "Background, interests and approach: a final-year Physics student who builds AI-enabled software and studies explainable and physics-informed machine learning.",
   path: "/about",
 });
 

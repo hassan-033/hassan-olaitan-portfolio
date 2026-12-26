@@ -9,6 +9,6 @@ export default function Image() {
     eyebrow: "About",
     title: "Background, interests and approach",
     subtitle:
-      "A final-year Physics with Electronics student who builds AI-enabled software.",
+      "A final-year Physics student who builds AI-enabled software.",
   });
 }

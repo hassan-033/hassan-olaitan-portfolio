@@ -27,7 +27,7 @@ export const research: ResearchItem[] = [
     results: [],
     overview: {
       paragraphs: [
-        "This is my final-year research project for the B.Sc. Physics with Electronics at AFIT, in computational space physics. The proposal is titled \u201cDevelopment of an Intelligent Computational Framework for the Detection and Short-Term Prediction of Ionospheric Irregularities over the West African Equatorial Region.\u201d",
+        "This is my final-year research project for the B.Sc. Physics at AFIT, in computational space physics. The proposal is titled \u201cDevelopment of an Intelligent Computational Framework for the Detection and Short-Term Prediction of Ionospheric Irregularities over the West African Equatorial Region.\u201d",
         "It proposes a framework that estimates current irregularity activity (nowcasting) and forecasts it 30 and 60 minutes ahead, using GNSS-derived Total Electron Content (TEC), the Rate of TEC Index (ROTI) and solar and geomagnetic parameters.",
         "It is ongoing academic research at the proposal stage. A revised proposal, which incorporates my supervisor's requested clarification of the data period, the nowcasting and forecasting methods and the computational models, has been prepared for supervisor review.",
       ],

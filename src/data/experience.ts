@@ -49,7 +49,7 @@ export const experience: ExperienceEntry[] = [
 export const education: EducationEntry[] = [
   {
     institution: "Air Force Institute of Technology (AFIT), Kaduna, Nigeria",
-    programme: "B.Sc. Physics with Electronics",
+    programme: "B.Sc. Physics",
     period: "Expected graduation 2027",
     focus:
       "Mathematical modelling and differential equations; computational physics and scientific programming; electronics and applied physics; numerical and computational methods. Final-year research in computational space physics.",

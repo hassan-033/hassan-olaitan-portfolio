@@ -12,7 +12,7 @@ export function Hero() {
       </h1>
       <p className="mt-8 max-w-measure font-serif text-lead">
         I build AI-enabled software and web platforms, and study computational physics and
-        explainable machine learning. Final-year Physics with Electronics student at AFIT,
+        explainable machine learning. Final-year Physics student at AFIT,
         Kaduna.
       </p>
       <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-1 font-serif text-h4 text-slate-strong">

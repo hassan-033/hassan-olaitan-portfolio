@@ -1,14 +1,14 @@
 import type { AboutBlock } from "./types";
 
 export const aboutIntro =
-  "I am a final-year Physics with Electronics student at the Air Force Institute of Technology in Kaduna, and I build AI-enabled software.";
+  "I am a final-year Physics student at the Air Force Institute of Technology in Kaduna, and I build AI-enabled software.";
 
 export const aboutBlocks: AboutBlock[] = [
   {
     id: "background",
     title: "Background",
     paragraphs: [
-      "I study Physics with Electronics at AFIT, Kaduna, and expect to graduate in 2027. The degree is where I learned to model a system, state its assumptions and check the result against something real.",
+      "I study Physics at AFIT, Kaduna, and expect to graduate in 2027. The degree is where I learned to model a system, state its assumptions and check the result against something real.",
       "Alongside it I build software: a corporate website for Ramlad Global Technologies, AI engineering during an internship at SysServe, and an academic administration platform at Learning Hub Africa, where I also coordinate tutor management.",
     ],
   },

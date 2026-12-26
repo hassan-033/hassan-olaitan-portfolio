@@ -336,7 +336,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "computational-physics-and-machine-learning",
     role: "Student; final-year researcher in computational space physics",
-    period: "Alongside the B.Sc. Physics with Electronics",
+    period: "Alongside the B.Sc. Physics",
     problem: [
       "Neural-network predictions are not always readily interpretable. Two questions follow from that. For a text classifier, which words did a prediction depend on? And for a physical system, can the law that governs it be built into training, so that a network solves a differential equation instead of only fitting data?",
       "Both are about trust. An answer is more useful when you can see why a model gave it, or when the model is forced to respect something you know to be true. The third strand, my final-year research, applies the same discipline to method: deciding how data, models and evaluation will work before reporting any result.",
